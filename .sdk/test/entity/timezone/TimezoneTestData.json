@@ -5,19 +5,19 @@
         "abbreviation": "sa0",
         "client_ip": "sa1",
         "datetime": "sa2",
-        "day_of_week": "sa3",
-        "day_of_year": "sa4",
+        "day_of_week": 163,
+        "day_of_year": 164,
         "dst": false,
         "dst_from": "sa6",
-        "dst_offset": "sa7",
+        "dst_offset": 167,
         "dst_until": "sa8",
         "id": "TIMEZONE00",
-        "raw_offset": "saa",
+        "raw_offset": 170,
         "timezone": "sab",
-        "unixtime": "sac",
+        "unixtime": 172,
         "utc_datetime": "sad",
         "utc_offset": "sae",
-        "week_number": "saf",
+        "week_number": 175,
         "area": "AREA01",
         "location": "LOCATION01"
       },
@@ -25,19 +25,19 @@
         "abbreviation": "s140",
         "client_ip": "s141",
         "datetime": "s142",
-        "day_of_week": "s143",
-        "day_of_year": "s144",
+        "day_of_week": 323,
+        "day_of_year": 324,
         "dst": false,
         "dst_from": "s146",
-        "dst_offset": "s147",
+        "dst_offset": 327,
         "dst_until": "s148",
         "id": "TIMEZONE01",
-        "raw_offset": "s14a",
+        "raw_offset": 330,
         "timezone": "s14b",
-        "unixtime": "s14c",
+        "unixtime": 332,
         "utc_datetime": "s14d",
         "utc_offset": "s14e",
-        "week_number": "s14f",
+        "week_number": 335,
         "area": "AREA01",
         "location": "LOCATION01"
       },
@@ -45,19 +45,19 @@
         "abbreviation": "s1e0",
         "client_ip": "s1e1",
         "datetime": "s1e2",
-        "day_of_week": "s1e3",
-        "day_of_year": "s1e4",
+        "day_of_week": 483,
+        "day_of_year": 484,
         "dst": false,
         "dst_from": "s1e6",
-        "dst_offset": "s1e7",
+        "dst_offset": 487,
         "dst_until": "s1e8",
         "id": "TIMEZONE02",
-        "raw_offset": "s1ea",
+        "raw_offset": 490,
         "timezone": "s1eb",
-        "unixtime": "s1ec",
+        "unixtime": 492,
         "utc_datetime": "s1ed",
         "utc_offset": "s1ee",
-        "week_number": "s1ef",
+        "week_number": 495,
         "area": "AREA01",
         "location": "LOCATION01"
       }
@@ -69,18 +69,238 @@
         "abbreviation": "s280",
         "client_ip": "s281",
         "datetime": "s282",
-        "day_of_week": "s283",
-        "day_of_year": "s284",
+        "day_of_week": 643,
+        "day_of_year": 644,
         "dst": false,
         "dst_from": "s286",
-        "dst_offset": "s287",
+        "dst_offset": 647,
         "dst_until": "s288",
-        "raw_offset": "s28a",
+        "raw_offset": 650,
         "timezone": "s28b",
-        "unixtime": "s28c",
+        "unixtime": 652,
         "utc_datetime": "s28d",
         "utc_offset": "s28e",
-        "week_number": "s28f"
+        "week_number": 655
+      }
+    }
+  },
+  "requests": {
+    "GET /timezone": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "listTimezones",
+        "parameters": [],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": [
+                    "Africa/Abidjan",
+                    "Africa/Accra",
+                    "America/New_York",
+                    "Europe/London",
+                    "Asia/Tokyo"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "securitySource": "unspecified"
+      }
+    },
+    "GET /timezone/{area}/{location}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "getTimeForTimezone",
+        "parameters": [
+          {
+            "description": "The timezone area (e.g., Europe, America, Asia)",
+            "example": "America",
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The timezone location (e.g., New_York, Los_Angeles, London)",
+            "example": "New_York",
+            "in": "path",
+            "name": "location",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abbreviation": {
+                      "description": "The abbreviated name of the timezone",
+                      "example": "EST",
+                      "type": "string"
+                    },
+                    "client_ip": {
+                      "description": "The IP address of the client",
+                      "example": "203.0.113.0",
+                      "type": "string"
+                    },
+                    "datetime": {
+                      "description": "The current datetime in ISO 8601 format",
+                      "example": "2024-01-15T10:30:45.123456-05:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "day_of_week": {
+                      "description": "The day of the week (0-6, where 0 is Sunday)",
+                      "example": 1,
+                      "type": "integer"
+                    },
+                    "day_of_year": {
+                      "description": "The day of the year (1-365/366)",
+                      "example": 15,
+                      "type": "integer"
+                    },
+                    "dst": {
+                      "description": "Whether daylight saving time is currently in effect",
+                      "example": false,
+                      "type": "boolean"
+                    },
+                    "dst_from": {
+                      "description": "The datetime when DST starts",
+                      "example": "2024-03-10T07:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "dst_offset": {
+                      "description": "The DST offset in seconds",
+                      "example": 0,
+                      "type": "integer"
+                    },
+                    "dst_until": {
+                      "description": "The datetime when DST ends",
+                      "example": "2024-11-03T06:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "raw_offset": {
+                      "description": "The raw offset from UTC in seconds",
+                      "example": -18000,
+                      "type": "integer"
+                    },
+                    "timezone": {
+                      "description": "The IANA timezone identifier",
+                      "example": "America/New_York",
+                      "type": "string"
+                    },
+                    "unixtime": {
+                      "description": "The current Unix timestamp",
+                      "example": 1705327845,
+                      "type": "integer"
+                    },
+                    "utc_datetime": {
+                      "description": "The current UTC datetime in ISO 8601 format",
+                      "example": "2024-01-15T15:30:45.123456+00:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "utc_offset": {
+                      "description": "The UTC offset in ±HH:MM format",
+                      "example": "-05:00",
+                      "type": "string"
+                    },
+                    "week_number": {
+                      "description": "The ISO week number of the year",
+                      "example": 3,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "404": {
+            "description": "Timezone not found"
+          }
+        },
+        "securitySource": "unspecified"
+      }
+    },
+    "GET /timezone/{area}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "listTimezonesForArea",
+        "parameters": [
+          {
+            "description": "The timezone area (e.g., Europe, America, Asia, Africa, Pacific, etc.)",
+            "example": "Europe",
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": [
+                    "Europe/Amsterdam",
+                    "Europe/Berlin",
+                    "Europe/London",
+                    "Europe/Paris"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "404": {
+            "description": "Area not found"
+          }
+        },
+        "securitySource": "unspecified"
       }
     }
   }

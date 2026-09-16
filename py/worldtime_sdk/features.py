@@ -1,12 +1,18 @@
 # WorldTime SDK feature factory
 
 from worldtime_sdk.feature.base_feature import WorldTimeBaseFeature
+from worldtime_sdk.feature.ratelimit_feature import WorldTimeRatelimitFeature
+from worldtime_sdk.feature.retry_feature import WorldTimeRetryFeature
 from worldtime_sdk.feature.test_feature import WorldTimeTestFeature
+from worldtime_sdk.feature.timeout_feature import WorldTimeTimeoutFeature
 
 
 _FEATURES = {
     "base": lambda: WorldTimeBaseFeature(),
+    "ratelimit": lambda: WorldTimeRatelimitFeature(),
+    "retry": lambda: WorldTimeRetryFeature(),
     "test": lambda: WorldTimeTestFeature(),
+    "timeout": lambda: WorldTimeTimeoutFeature(),
 }
 
 

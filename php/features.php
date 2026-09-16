@@ -4,7 +4,10 @@ declare(strict_types=1);
 // WorldTime SDK feature factory
 
 require_once __DIR__ . '/feature/BaseFeature.php';
+require_once __DIR__ . '/feature/RatelimitFeature.php';
+require_once __DIR__ . '/feature/RetryFeature.php';
 require_once __DIR__ . '/feature/TestFeature.php';
+require_once __DIR__ . '/feature/TimeoutFeature.php';
 
 
 class WorldTimeFeatures
@@ -14,8 +17,14 @@ class WorldTimeFeatures
         switch ($name) {
             case "base":
                 return new WorldTimeBaseFeature();
+            case "ratelimit":
+                return new WorldTimeRatelimitFeature();
+            case "retry":
+                return new WorldTimeRetryFeature();
             case "test":
                 return new WorldTimeTestFeature();
+            case "timeout":
+                return new WorldTimeTimeoutFeature();
             default:
                 return new WorldTimeBaseFeature();
         }
@@ -31,7 +40,10 @@ class WorldTimeFeatures
     {
         switch ($name) {
             case "base":
+            case "ratelimit":
+            case "retry":
             case "test":
+            case "timeout":
                 return true;
             default:
                 return false;

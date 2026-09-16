@@ -5,18 +5,18 @@
         "abbreviation": "s96",
         "client_ip": "s97",
         "datetime": "s98",
-        "day_of_week": "s99",
-        "day_of_year": "s9a",
+        "day_of_week": 153,
+        "day_of_year": 154,
         "dst": false,
         "dst_from": "s9c",
-        "dst_offset": "s9d",
+        "dst_offset": 157,
         "dst_until": "s9e",
-        "raw_offset": "s9f",
+        "raw_offset": 159,
         "timezone": "sa0",
-        "unixtime": "sa1",
+        "unixtime": 161,
         "utc_datetime": "sa2",
         "utc_offset": "sa3",
-        "week_number": "sa4",
+        "week_number": 164,
         "ipv4": "IPV401",
         "id": "IPN00"
       },
@@ -24,18 +24,18 @@
         "abbreviation": "s12c",
         "client_ip": "s12d",
         "datetime": "s12e",
-        "day_of_week": "s12f",
-        "day_of_year": "s130",
+        "day_of_week": 303,
+        "day_of_year": 304,
         "dst": false,
         "dst_from": "s132",
-        "dst_offset": "s133",
+        "dst_offset": 307,
         "dst_until": "s134",
-        "raw_offset": "s135",
+        "raw_offset": 309,
         "timezone": "s136",
-        "unixtime": "s137",
+        "unixtime": 311,
         "utc_datetime": "s138",
         "utc_offset": "s139",
-        "week_number": "s13a",
+        "week_number": 314,
         "ipv4": "IPV401",
         "id": "IPN01"
       },
@@ -43,18 +43,18 @@
         "abbreviation": "s1c2",
         "client_ip": "s1c3",
         "datetime": "s1c4",
-        "day_of_week": "s1c5",
-        "day_of_year": "s1c6",
+        "day_of_week": 453,
+        "day_of_year": 454,
         "dst": false,
         "dst_from": "s1c8",
-        "dst_offset": "s1c9",
+        "dst_offset": 457,
         "dst_until": "s1ca",
-        "raw_offset": "s1cb",
+        "raw_offset": 459,
         "timezone": "s1cc",
-        "unixtime": "s1cd",
+        "unixtime": 461,
         "utc_datetime": "s1ce",
         "utc_offset": "s1cf",
-        "week_number": "s1d0",
+        "week_number": 464,
         "ipv4": "IPV401",
         "id": "IPN02"
       }
@@ -66,18 +66,243 @@
         "abbreviation": "s258",
         "client_ip": "s259",
         "datetime": "s25a",
-        "day_of_week": "s25b",
-        "day_of_year": "s25c",
+        "day_of_week": 603,
+        "day_of_year": 604,
         "dst": false,
         "dst_from": "s25e",
-        "dst_offset": "s25f",
+        "dst_offset": 607,
         "dst_until": "s260",
-        "raw_offset": "s261",
+        "raw_offset": 609,
         "timezone": "s262",
-        "unixtime": "s263",
+        "unixtime": 611,
         "utc_datetime": "s264",
         "utc_offset": "s265",
-        "week_number": "s266"
+        "week_number": 614
+      }
+    }
+  },
+  "requests": {
+    "GET /ip/{ipv4}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "getTimeBySpecificIP",
+        "parameters": [
+          {
+            "description": "The IPv4 address to lookup",
+            "example": "8.8.8.8",
+            "in": "path",
+            "name": "ipv4",
+            "required": true,
+            "schema": {
+              "format": "ipv4",
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abbreviation": {
+                      "description": "The abbreviated name of the timezone",
+                      "example": "EST",
+                      "type": "string"
+                    },
+                    "client_ip": {
+                      "description": "The IP address of the client",
+                      "example": "203.0.113.0",
+                      "type": "string"
+                    },
+                    "datetime": {
+                      "description": "The current datetime in ISO 8601 format",
+                      "example": "2024-01-15T10:30:45.123456-05:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "day_of_week": {
+                      "description": "The day of the week (0-6, where 0 is Sunday)",
+                      "example": 1,
+                      "type": "integer"
+                    },
+                    "day_of_year": {
+                      "description": "The day of the year (1-365/366)",
+                      "example": 15,
+                      "type": "integer"
+                    },
+                    "dst": {
+                      "description": "Whether daylight saving time is currently in effect",
+                      "example": false,
+                      "type": "boolean"
+                    },
+                    "dst_from": {
+                      "description": "The datetime when DST starts",
+                      "example": "2024-03-10T07:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "dst_offset": {
+                      "description": "The DST offset in seconds",
+                      "example": 0,
+                      "type": "integer"
+                    },
+                    "dst_until": {
+                      "description": "The datetime when DST ends",
+                      "example": "2024-11-03T06:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "raw_offset": {
+                      "description": "The raw offset from UTC in seconds",
+                      "example": -18000,
+                      "type": "integer"
+                    },
+                    "timezone": {
+                      "description": "The IANA timezone identifier",
+                      "example": "America/New_York",
+                      "type": "string"
+                    },
+                    "unixtime": {
+                      "description": "The current Unix timestamp",
+                      "example": 1705327845,
+                      "type": "integer"
+                    },
+                    "utc_datetime": {
+                      "description": "The current UTC datetime in ISO 8601 format",
+                      "example": "2024-01-15T15:30:45.123456+00:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "utc_offset": {
+                      "description": "The UTC offset in ±HH:MM format",
+                      "example": "-05:00",
+                      "type": "string"
+                    },
+                    "week_number": {
+                      "description": "The ISO week number of the year",
+                      "example": 3,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "404": {
+            "description": "IP address not found or cannot be geolocated"
+          }
+        },
+        "securitySource": "unspecified"
+      }
+    },
+    "GET /ip": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "getTimeByIP",
+        "parameters": [],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abbreviation": {
+                      "description": "The abbreviated name of the timezone",
+                      "example": "EST",
+                      "type": "string"
+                    },
+                    "client_ip": {
+                      "description": "The IP address of the client",
+                      "example": "203.0.113.0",
+                      "type": "string"
+                    },
+                    "datetime": {
+                      "description": "The current datetime in ISO 8601 format",
+                      "example": "2024-01-15T10:30:45.123456-05:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "day_of_week": {
+                      "description": "The day of the week (0-6, where 0 is Sunday)",
+                      "example": 1,
+                      "type": "integer"
+                    },
+                    "day_of_year": {
+                      "description": "The day of the year (1-365/366)",
+                      "example": 15,
+                      "type": "integer"
+                    },
+                    "dst": {
+                      "description": "Whether daylight saving time is currently in effect",
+                      "example": false,
+                      "type": "boolean"
+                    },
+                    "dst_from": {
+                      "description": "The datetime when DST starts",
+                      "example": "2024-03-10T07:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "dst_offset": {
+                      "description": "The DST offset in seconds",
+                      "example": 0,
+                      "type": "integer"
+                    },
+                    "dst_until": {
+                      "description": "The datetime when DST ends",
+                      "example": "2024-11-03T06:00:00+00:00",
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "raw_offset": {
+                      "description": "The raw offset from UTC in seconds",
+                      "example": -18000,
+                      "type": "integer"
+                    },
+                    "timezone": {
+                      "description": "The IANA timezone identifier",
+                      "example": "America/New_York",
+                      "type": "string"
+                    },
+                    "unixtime": {
+                      "description": "The current Unix timestamp",
+                      "example": 1705327845,
+                      "type": "integer"
+                    },
+                    "utc_datetime": {
+                      "description": "The current UTC datetime in ISO 8601 format",
+                      "example": "2024-01-15T15:30:45.123456+00:00",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "utc_offset": {
+                      "description": "The UTC offset in ±HH:MM format",
+                      "example": "-05:00",
+                      "type": "string"
+                    },
+                    "week_number": {
+                      "description": "The ISO week number of the year",
+                      "example": 3,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "securitySource": "unspecified"
       }
     }
   }

@@ -40,6 +40,8 @@ const node_path_1 = __importDefault(require("node:path"));
 const Fs = __importStar(require("node:fs"));
 const node_test_1 = require("node:test");
 const node_assert_1 = __importDefault(require("node:assert"));
+const live_runner_1 = require("../../live-runner");
+const live_entity_1 = require("../../live-entity");
 const __1 = require("../../..");
 const utility_1 = require("../../utility");
 // AFTER the imports on purpose: TypeScript hoists `import` above any
@@ -59,16 +61,12 @@ const utility_1 = require("../../utility");
     (0, node_test_1.test)('basic', async (t) => {
         const live = 'TRUE' === process.env.WORLD_TIME_TEST_LIVE;
         for (const op of ['load']) {
-            if ((0, utility_1.maybeSkipControl)(t, 'entityOp', 'ipn.' + op, live))
+            if (!live && (0, utility_1.maybeSkipControl)(t, 'entityOp', 'ipn.' + op, live))
                 return;
         }
         const setup = basicSetup();
-        // The basic flow consumes synthetic IDs and field values from the
-        // fixture (entity TestData.json). Those don't exist on the live API.
-        // Skip live runs unless the user provided a real ENTID env override.
-        if (setup.syntheticOnly) {
-            t.skip('live entity test uses synthetic IDs from fixture — set WORLD_TIME_TEST_IPN_ENTID JSON to run live');
-            return;
+        if (setup.live) {
+            return (0, live_entity_1.runLiveEntity)(setup, { "active": true, "alias": { "field": {} }, "fields": [{ "active": true, "name": "abbreviation", "req": false, "short": "The abbreviated name of the timezone", "type": "`$STRING`", "index$": 0 }, { "active": true, "name": "client_ip", "req": false, "short": "The IP address of the client", "type": "`$STRING`", "index$": 1 }, { "active": true, "format": "date-time", "name": "datetime", "req": false, "short": "The current datetime in ISO 8601 format", "type": "`$STRING`", "index$": 2 }, { "active": true, "name": "day_of_week", "req": false, "short": "The day of the week (0-6, where 0 is Sunday)", "type": "`$INTEGER`", "index$": 3 }, { "active": true, "name": "day_of_year", "req": false, "short": "The day of the year (1-365/366)", "type": "`$INTEGER`", "index$": 4 }, { "active": true, "name": "dst", "req": false, "short": "Whether daylight saving time is currently in effect", "type": "`$BOOLEAN`", "index$": 5 }, { "active": true, "format": "date-time", "name": "dst_from", "req": false, "short": "The datetime when DST starts", "type": "`$STRING`", "index$": 6 }, { "active": true, "name": "dst_offset", "req": false, "short": "The DST offset in seconds", "type": "`$INTEGER`", "index$": 7 }, { "active": true, "format": "date-time", "name": "dst_until", "req": false, "short": "The datetime when DST ends", "type": "`$STRING`", "index$": 8 }, { "active": true, "name": "raw_offset", "req": false, "short": "The raw offset from UTC in seconds", "type": "`$INTEGER`", "index$": 9 }, { "active": true, "name": "timezone", "req": false, "short": "The IANA timezone identifier", "type": "`$STRING`", "index$": 10 }, { "active": true, "name": "unixtime", "req": false, "short": "The current Unix timestamp", "type": "`$INTEGER`", "index$": 11 }, { "active": true, "format": "date-time", "name": "utc_datetime", "req": false, "short": "The current UTC datetime in ISO 8601 format", "type": "`$STRING`", "index$": 12 }, { "active": true, "name": "utc_offset", "req": false, "short": "The UTC offset in ±HH:MM format", "type": "`$STRING`", "index$": 13 }, { "active": true, "name": "week_number", "req": false, "short": "The ISO week number of the year", "type": "`$INTEGER`", "index$": 14 }], "name": "ipn", "op": { "load": { "input": "data", "name": "load", "points": [{ "active": true, "args": { "params": [{ "active": true, "example": "8.8.8.8", "kind": "param", "name": "ipv4", "orig": "ipv4", "reqd": true, "type": "`$STRING`", "index$": 0 }] }, "contract": { "id": "GET /ip/{ipv4}", "json": "{\"operationId\":\"getTimeBySpecificIP\",\"parameters\":[{\"description\":\"The IPv4 address to lookup\",\"example\":\"8.8.8.8\",\"in\":\"path\",\"name\":\"ipv4\",\"required\":true,\"schema\":{\"format\":\"ipv4\",\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"abbreviation\":{\"description\":\"The abbreviated name of the timezone\",\"example\":\"EST\",\"type\":\"string\"},\"client_ip\":{\"description\":\"The IP address of the client\",\"example\":\"203.0.113.0\",\"type\":\"string\"},\"datetime\":{\"description\":\"The current datetime in ISO 8601 format\",\"example\":\"2024-01-15T10:30:45.123456-05:00\",\"format\":\"date-time\",\"type\":\"string\"},\"day_of_week\":{\"description\":\"The day of the week (0-6, where 0 is Sunday)\",\"example\":1,\"type\":\"integer\"},\"day_of_year\":{\"description\":\"The day of the year (1-365/366)\",\"example\":15,\"type\":\"integer\"},\"dst\":{\"description\":\"Whether daylight saving time is currently in effect\",\"example\":false,\"type\":\"boolean\"},\"dst_from\":{\"description\":\"The datetime when DST starts\",\"example\":\"2024-03-10T07:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"dst_offset\":{\"description\":\"The DST offset in seconds\",\"example\":0,\"type\":\"integer\"},\"dst_until\":{\"description\":\"The datetime when DST ends\",\"example\":\"2024-11-03T06:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"raw_offset\":{\"description\":\"The raw offset from UTC in seconds\",\"example\":-18000,\"type\":\"integer\"},\"timezone\":{\"description\":\"The IANA timezone identifier\",\"example\":\"America/New_York\",\"type\":\"string\"},\"unixtime\":{\"description\":\"The current Unix timestamp\",\"example\":1705327845,\"type\":\"integer\"},\"utc_datetime\":{\"description\":\"The current UTC datetime in ISO 8601 format\",\"example\":\"2024-01-15T15:30:45.123456+00:00\",\"format\":\"date-time\",\"type\":\"string\"},\"utc_offset\":{\"description\":\"The UTC offset in ±HH:MM format\",\"example\":\"-05:00\",\"type\":\"string\"},\"week_number\":{\"description\":\"The ISO week number of the year\",\"example\":3,\"type\":\"integer\"}},\"type\":\"object\"}}},\"description\":\"Successful response\"},\"404\":{\"description\":\"IP address not found or cannot be geolocated\"}},\"securitySource\":\"unspecified\"}", "source": "openapi3", "version": 1 }, "kind": "http", "method": "GET", "orig": "/ip/{ipv4}", "segments": [{ "lit": "ip" }, { "var": "ipv4" }], "select": { "exist": ["ipv4"] }, "transform": { "req": "`reqdata`", "res": "`body`" }, "index$": 0 }, { "active": true, "args": {}, "contract": { "id": "GET /ip", "json": "{\"operationId\":\"getTimeByIP\",\"parameters\":[],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"abbreviation\":{\"description\":\"The abbreviated name of the timezone\",\"example\":\"EST\",\"type\":\"string\"},\"client_ip\":{\"description\":\"The IP address of the client\",\"example\":\"203.0.113.0\",\"type\":\"string\"},\"datetime\":{\"description\":\"The current datetime in ISO 8601 format\",\"example\":\"2024-01-15T10:30:45.123456-05:00\",\"format\":\"date-time\",\"type\":\"string\"},\"day_of_week\":{\"description\":\"The day of the week (0-6, where 0 is Sunday)\",\"example\":1,\"type\":\"integer\"},\"day_of_year\":{\"description\":\"The day of the year (1-365/366)\",\"example\":15,\"type\":\"integer\"},\"dst\":{\"description\":\"Whether daylight saving time is currently in effect\",\"example\":false,\"type\":\"boolean\"},\"dst_from\":{\"description\":\"The datetime when DST starts\",\"example\":\"2024-03-10T07:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"dst_offset\":{\"description\":\"The DST offset in seconds\",\"example\":0,\"type\":\"integer\"},\"dst_until\":{\"description\":\"The datetime when DST ends\",\"example\":\"2024-11-03T06:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"raw_offset\":{\"description\":\"The raw offset from UTC in seconds\",\"example\":-18000,\"type\":\"integer\"},\"timezone\":{\"description\":\"The IANA timezone identifier\",\"example\":\"America/New_York\",\"type\":\"string\"},\"unixtime\":{\"description\":\"The current Unix timestamp\",\"example\":1705327845,\"type\":\"integer\"},\"utc_datetime\":{\"description\":\"The current UTC datetime in ISO 8601 format\",\"example\":\"2024-01-15T15:30:45.123456+00:00\",\"format\":\"date-time\",\"type\":\"string\"},\"utc_offset\":{\"description\":\"The UTC offset in ±HH:MM format\",\"example\":\"-05:00\",\"type\":\"string\"},\"week_number\":{\"description\":\"The ISO week number of the year\",\"example\":3,\"type\":\"integer\"}},\"type\":\"object\"}}},\"description\":\"Successful response\"}},\"securitySource\":\"unspecified\"}", "source": "openapi3", "version": 1 }, "kind": "http", "method": "GET", "orig": "/ip", "segments": [{ "lit": "ip" }], "select": {}, "transform": { "req": "`reqdata`", "res": "`body`" }, "index$": 1 }], "key$": "load" } }, "relations": { "ancestors": [["ip"]] }, "key$": "ipn", "name__orig": "ipn", "Name": "Ipn", "name_": "ipn", "name-": "ipn", "NAME": "IPN", "index$": 0 }, { "active": true, "entity": "ipn", "key$": "BasicIpnFlow", "kind": "basic", "name": "BasicIpnFlow", "param": {}, "step": [{ "active": true, "data": {}, "input": { "ref": "ipn_ref01", "srcdatavar": "ipn_ref01_data", "suffix": "_dt0" }, "match": {}, "op": "load", "spec": [], "valid": [{ "apply": "TextFieldMark", "def": { "mark": "Mark01-ipn_ref01" } }], "index$": 0 }] }, 'Ipn');
         }
         const client = setup.client;
         const struct = setup.struct;
@@ -100,12 +98,6 @@ function basicSetup(extra) {
                 '`$VAL`': ['`$FORMAT`', 'upper', '`$COPY`']
             }]
     });
-    // Detect whether the user provided a real ENTID JSON via env var. The
-    // basic flow consumes synthetic IDs from the fixture file; without an
-    // override those synthetic IDs reach the live API and 4xx. Surface this
-    // to the test so it can skip rather than fail.
-    const idmapEnvVal = process.env['WORLD_TIME_TEST_IPN_ENTID'];
-    const idmapOverridden = null != idmapEnvVal && idmapEnvVal.trim().startsWith('{');
     const env = (0, utility_1.envOverride)({
         'WORLD_TIME_TEST_IPN_ENTID': idmap,
         'WORLD_TIME_TEST_LIVE': 'FALSE',
@@ -113,7 +105,13 @@ function basicSetup(extra) {
     });
     idmap = env['WORLD_TIME_TEST_IPN_ENTID'];
     const live = 'TRUE' === env.WORLD_TIME_TEST_LIVE;
+    const transport = (0, live_runner_1.createLiveTransport)();
     if (live) {
+        const rawIds = process.env['WORLD_TIME_TEST_IPN_ENTID'];
+        idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {};
+        if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+            throw new Error('Live ENTID must be a JSON object');
+        }
         client = new __1.WorldTimeSDK(merge([
             // FIRST, so the generated fields below win: sdk-test-control.json's
             // test.client.options adds to the live client, it does not redirect it.
@@ -124,7 +122,8 @@ function basicSetup(extra) {
             // argument at all - so a bare 'extra' silently discarded the apikey
             // and server values above and handed the SDK undefined. Harmless
             // while there was nothing in that object; not harmless now.
-            extra || {}
+            extra || {},
+            { system: { fetch: transport.fetch } }
         ]));
     }
     const setup = {
@@ -136,7 +135,7 @@ function basicSetup(extra) {
         data: entityData,
         explain: 'TRUE' === env.WORLD_TIME_TEST_EXPLAIN,
         live,
-        syntheticOnly: live && !idmapOverridden,
+        transport,
         now: Date.now(),
     };
     return setup;
