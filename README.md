@@ -105,12 +105,12 @@ local result, err = client:Ipn():load({ ipv4 = "example" })
 
 | Language | Package | Install |
 | --- | --- | --- |
-| TypeScript | `@voxgig-sdk/world-time-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/releases) |
-| Python | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/releases) |
-| PHP | `voxgig-sdk/world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/releases) |
+| TypeScript | `@voxgig-sdk/world-time-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/tags) |
+| Python | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/tags) |
+| PHP | `voxgig-sdk/world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/tags) |
 | Golang | `github.com/voxgig-sdk/world-time-sdk/go` | `go get github.com/voxgig-sdk/world-time-sdk/go@latest` |
-| Ruby | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/releases) |
-| Lua | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/releases) |
+| Ruby | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/tags) |
+| Lua | `voxgig-sdk-world-time` | publish pending — [install from git tag](https://github.com/voxgig-sdk/world-time-sdk/tags) |
 | Go CLI | `github.com/voxgig-sdk/world-time-sdk/go-cli` | `go install github.com/voxgig-sdk/world-time-sdk/go-cli/cmd/world-time@latest` |
 | Go MCP server | `github.com/voxgig-sdk/world-time-sdk/go-mcp` | `go get github.com/voxgig-sdk/world-time-sdk/go-mcp@latest` |
 

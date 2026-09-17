@@ -1,4 +1,4 @@
 # Entity Models
 
-@"ipn.aon"
-@"timezone.aon"
+@"./ipn.aon"
+@"./timezone.aon"

@@ -127,12 +127,12 @@ class Config {
 
     entity: {
       
-      ipn: {
-      },
-
-      timezone: {
-      },
-
+        ipn: {
+        },
+  
+        timezone: {
+        },
+  
     }
   }
 

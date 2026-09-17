@@ -1,4 +1,4 @@
 # Flows
 
-@"BasicIpnFlow.aon"
-@"BasicTimezoneFlow.aon"
+@"./BasicIpnFlow.aon"
+@"./BasicTimezoneFlow.aon"
