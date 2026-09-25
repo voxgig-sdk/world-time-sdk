@@ -33,8 +33,6 @@ $client = new WorldTimeSDK();
 
 ### 3. Load an ipn
 
-Ipn is nested under ipv4, so provide the `ipv4`.
-
 ```php
 try {
     // load() returns the ENTITY — call data_get() for the Ipn record (throws on error).

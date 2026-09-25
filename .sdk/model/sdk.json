@@ -24,123 +24,204 @@
         "repr": "auto"
       },
       "contributor": {},
+      "doc": {
+        "active": true,
+        "assets": {
+          "path": ".sdk/doc/assets"
+        },
+        "brand": {
+          "label": "",
+          "notice": "",
+          "shortNotice": "",
+          "url": ""
+        },
+        "ci": {
+          "active": true,
+          "branch": "main"
+        },
+        "content": {
+          "path": ".sdk/doc/content"
+        },
+        "edition": {
+          "summary": {
+            "active": true,
+            "base": "node_modules/@voxgig/docgen/project/.sdk",
+            "brand": {},
+            "filter": {
+              "entities": [],
+              "features": [],
+              "targets": []
+            },
+            "kind": "summary",
+            "name": "summary",
+            "origname": "",
+            "output": {
+              "path": "SUMMARY.md"
+            },
+            "package": "@voxgig/docgen",
+            "published": false,
+            "site": {
+              "active": true
+            },
+            "style": {},
+            "title": ""
+          }
+        },
+        "qa": {
+          "vocabulary": []
+        },
+        "style": {
+          "color": {
+            "accent": "#00c6d8",
+            "background": "#f5f5f9",
+            "darkBackground": "#0f1117",
+            "darkText": "#e6edf3",
+            "primary": "#e70042",
+            "text": "#0a0a0a"
+          },
+          "font": "Nunito, system-ui, sans-serif",
+          "fontFile": "",
+          "headingFont": "Nunito, system-ui, sans-serif",
+          "headingFontFile": "",
+          "logo": "",
+          "mode": "light",
+          "mono": "ui-monospace, monospace",
+          "monoFile": ""
+        },
+        "target": {}
+      },
       "entity": {
         "ipn": {
           "active": true,
           "alias": {
             "field": {}
           },
-          "fields": [
-            {
-              "active": true,
-              "name": "abbreviation",
-              "req": false,
-              "short": "The abbreviated name of the timezone",
-              "type": "`$STRING`"
+          "fields": {
+            "abbreviation": {
+              "a": true,
+              "h": "Abbreviation",
+              "n": "abbreviation",
+              "r": false,
+              "sh": "The abbreviated name of the timezone",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "client_ip",
-              "req": false,
-              "short": "The IP address of the client",
-              "type": "`$STRING`"
+            "client_ip": {
+              "a": true,
+              "h": "Client Ip",
+              "n": "client_ip",
+              "r": false,
+              "sh": "The IP address of the client",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "datetime",
-              "req": false,
-              "short": "The current datetime in ISO 8601 format",
-              "type": "`$STRING`"
+            "datetime": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Datetime",
+              "n": "datetime",
+              "r": false,
+              "sh": "The current datetime in ISO 8601 format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "day_of_week",
-              "req": false,
-              "short": "The day of the week (0-6, where 0 is Sunday)",
-              "type": "`$INTEGER`"
+            "day_of_week": {
+              "a": true,
+              "h": "Day Of Week",
+              "n": "day_of_week",
+              "r": false,
+              "sh": "The day of the week (0-6, where 0 is Sunday)",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "day_of_year",
-              "req": false,
-              "short": "The day of the year (1-365/366)",
-              "type": "`$INTEGER`"
+            "day_of_year": {
+              "a": true,
+              "h": "Day Of Year",
+              "n": "day_of_year",
+              "r": false,
+              "sh": "The day of the year (1-365/366)",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "dst",
-              "req": false,
-              "short": "Whether daylight saving time is currently in effect",
-              "type": "`$BOOLEAN`"
+            "dst": {
+              "a": true,
+              "h": "Dst",
+              "n": "dst",
+              "r": false,
+              "sh": "Whether daylight saving time is currently in effect",
+              "t": "`$BOOLEAN`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "dst_from",
-              "req": false,
-              "short": "The datetime when DST starts",
-              "type": "`$STRING`"
+            "dst_from": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Dst From",
+              "n": "dst_from",
+              "r": false,
+              "sh": "The datetime when DST starts",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "dst_offset",
-              "req": false,
-              "short": "The DST offset in seconds",
-              "type": "`$INTEGER`"
+            "dst_offset": {
+              "a": true,
+              "h": "Dst Offset",
+              "n": "dst_offset",
+              "r": false,
+              "sh": "The DST offset in seconds",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "dst_until",
-              "req": false,
-              "short": "The datetime when DST ends",
-              "type": "`$STRING`"
+            "dst_until": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Dst Until",
+              "n": "dst_until",
+              "r": false,
+              "sh": "The datetime when DST ends",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "raw_offset",
-              "req": false,
-              "short": "The raw offset from UTC in seconds",
-              "type": "`$INTEGER`"
+            "raw_offset": {
+              "a": true,
+              "h": "Raw Offset",
+              "n": "raw_offset",
+              "r": false,
+              "sh": "The raw offset from UTC in seconds",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "timezone",
-              "req": false,
-              "short": "The IANA timezone identifier",
-              "type": "`$STRING`"
+            "timezone": {
+              "a": true,
+              "h": "Timezone",
+              "n": "timezone",
+              "r": false,
+              "sh": "The IANA timezone identifier",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "unixtime",
-              "req": false,
-              "short": "The current Unix timestamp",
-              "type": "`$INTEGER`"
+            "unixtime": {
+              "a": true,
+              "h": "Unixtime",
+              "n": "unixtime",
+              "r": false,
+              "sh": "The current Unix timestamp",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "utc_datetime",
-              "req": false,
-              "short": "The current UTC datetime in ISO 8601 format",
-              "type": "`$STRING`"
+            "utc_datetime": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Utc Datetime",
+              "n": "utc_datetime",
+              "r": false,
+              "sh": "The current UTC datetime in ISO 8601 format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "utc_offset",
-              "req": false,
-              "short": "The UTC offset in ±HH:MM format",
-              "type": "`$STRING`"
+            "utc_offset": {
+              "a": true,
+              "h": "Utc Offset",
+              "n": "utc_offset",
+              "r": false,
+              "sh": "The UTC offset in ±HH:MM format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "week_number",
-              "req": false,
-              "short": "The ISO week number of the year",
-              "type": "`$INTEGER`"
+            "week_number": {
+              "a": true,
+              "h": "Week Number",
+              "n": "week_number",
+              "r": false,
+              "sh": "The ISO week number of the year",
+              "t": "`$INTEGER`"
             }
-          ],
+          },
           "name": "ipn",
           "op": {
             "load": {
@@ -148,30 +229,35 @@
               "name": "load",
               "points": [
                 {
-                  "active": true,
-                  "args": {
+                  "a": true,
+                  "co": {
+                    "id": "GET /ip/{ipv4}",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
                     "params": [
                       {
-                        "active": true,
-                        "example": "8.8.8.8",
-                        "kind": "param",
-                        "name": "ipv4",
-                        "orig": "ipv4",
-                        "reqd": true,
-                        "type": "`$STRING`"
+                        "a": true,
+                        "ex": "8.8.8.8",
+                        "k": "param",
+                        "n": "ipv4",
+                        "or": "ipv4",
+                        "r": true,
+                        "t": "`$STRING`"
                       }
                     ]
                   },
-                  "contract": {
-                    "id": "GET /ip/{ipv4}",
-                    "json": "{\"operationId\":\"getTimeBySpecificIP\",\"parameters\":[{\"description\":\"The IPv4 address to lookup\",\"example\":\"8.8.8.8\",\"in\":\"path\",\"name\":\"ipv4\",\"required\":true,\"schema\":{\"format\":\"ipv4\",\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"abbreviation\":{\"description\":\"The abbreviated name of the timezone\",\"example\":\"EST\",\"type\":\"string\"},\"client_ip\":{\"description\":\"The IP address of the client\",\"example\":\"203.0.113.0\",\"type\":\"string\"},\"datetime\":{\"description\":\"The current datetime in ISO 8601 format\",\"example\":\"2024-01-15T10:30:45.123456-05:00\",\"format\":\"date-time\",\"type\":\"string\"},\"day_of_week\":{\"description\":\"The day of the week (0-6, where 0 is Sunday)\",\"example\":1,\"type\":\"integer\"},\"day_of_year\":{\"description\":\"The day of the year (1-365/366)\",\"example\":15,\"type\":\"integer\"},\"dst\":{\"description\":\"Whether daylight saving time is currently in effect\",\"example\":false,\"type\":\"boolean\"},\"dst_from\":{\"description\":\"The datetime when DST starts\",\"example\":\"2024-03-10T07:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"dst_offset\":{\"description\":\"The DST offset in seconds\",\"example\":0,\"type\":\"integer\"},\"dst_until\":{\"description\":\"The datetime when DST ends\",\"example\":\"2024-11-03T06:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"raw_offset\":{\"description\":\"The raw offset from UTC in seconds\",\"example\":-18000,\"type\":\"integer\"},\"timezone\":{\"description\":\"The IANA timezone identifier\",\"example\":\"America/New_York\",\"type\":\"string\"},\"unixtime\":{\"description\":\"The current Unix timestamp\",\"example\":1705327845,\"type\":\"integer\"},\"utc_datetime\":{\"description\":\"The current UTC datetime in ISO 8601 format\",\"example\":\"2024-01-15T15:30:45.123456+00:00\",\"format\":\"date-time\",\"type\":\"string\"},\"utc_offset\":{\"description\":\"The UTC offset in ±HH:MM format\",\"example\":\"-05:00\",\"type\":\"string\"},\"week_number\":{\"description\":\"The ISO week number of the year\",\"example\":3,\"type\":\"integer\"}},\"type\":\"object\"}}},\"description\":\"Successful response\"},\"404\":{\"description\":\"IP address not found or cannot be geolocated\"}},\"securitySource\":\"unspecified\"}",
-                    "source": "openapi3",
-                    "version": 1
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/ip/{ipv4}",
+                  "q": {
+                    "exist": [
+                      "ipv4"
+                    ]
                   },
-                  "kind": "http",
-                  "method": "GET",
-                  "orig": "/ip/{ipv4}",
-                  "segments": [
+                  "r": {},
+                  "s": [
                     {
                       "lit": "ip"
                     },
@@ -179,35 +265,30 @@
                       "var": "ipv4"
                     }
                   ],
-                  "select": {
-                    "exist": [
-                      "ipv4"
-                    ]
-                  },
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
                 },
                 {
-                  "active": true,
-                  "args": {},
-                  "contract": {
+                  "a": true,
+                  "co": {
                     "id": "GET /ip",
-                    "json": "{\"operationId\":\"getTimeByIP\",\"parameters\":[],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"abbreviation\":{\"description\":\"The abbreviated name of the timezone\",\"example\":\"EST\",\"type\":\"string\"},\"client_ip\":{\"description\":\"The IP address of the client\",\"example\":\"203.0.113.0\",\"type\":\"string\"},\"datetime\":{\"description\":\"The current datetime in ISO 8601 format\",\"example\":\"2024-01-15T10:30:45.123456-05:00\",\"format\":\"date-time\",\"type\":\"string\"},\"day_of_week\":{\"description\":\"The day of the week (0-6, where 0 is Sunday)\",\"example\":1,\"type\":\"integer\"},\"day_of_year\":{\"description\":\"The day of the year (1-365/366)\",\"example\":15,\"type\":\"integer\"},\"dst\":{\"description\":\"Whether daylight saving time is currently in effect\",\"example\":false,\"type\":\"boolean\"},\"dst_from\":{\"description\":\"The datetime when DST starts\",\"example\":\"2024-03-10T07:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"dst_offset\":{\"description\":\"The DST offset in seconds\",\"example\":0,\"type\":\"integer\"},\"dst_until\":{\"description\":\"The datetime when DST ends\",\"example\":\"2024-11-03T06:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"raw_offset\":{\"description\":\"The raw offset from UTC in seconds\",\"example\":-18000,\"type\":\"integer\"},\"timezone\":{\"description\":\"The IANA timezone identifier\",\"example\":\"America/New_York\",\"type\":\"string\"},\"unixtime\":{\"description\":\"The current Unix timestamp\",\"example\":1705327845,\"type\":\"integer\"},\"utc_datetime\":{\"description\":\"The current UTC datetime in ISO 8601 format\",\"example\":\"2024-01-15T15:30:45.123456+00:00\",\"format\":\"date-time\",\"type\":\"string\"},\"utc_offset\":{\"description\":\"The UTC offset in ±HH:MM format\",\"example\":\"-05:00\",\"type\":\"string\"},\"week_number\":{\"description\":\"The ISO week number of the year\",\"example\":3,\"type\":\"integer\"}},\"type\":\"object\"}}},\"description\":\"Successful response\"}},\"securitySource\":\"unspecified\"}",
                     "source": "openapi3",
-                    "version": 1
+                    "version": 2
                   },
-                  "kind": "http",
-                  "method": "GET",
-                  "orig": "/ip",
-                  "segments": [
+                  "g": {},
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/ip",
+                  "q": {},
+                  "r": {},
+                  "s": [
                     {
                       "lit": "ip"
                     }
                   ],
-                  "select": {},
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
@@ -216,11 +297,7 @@
             }
           },
           "relations": {
-            "ancestors": [
-              [
-                "ip"
-              ]
-            ]
+            "ancestors": []
           }
         },
         "timezone": {
@@ -228,123 +305,139 @@
           "alias": {
             "field": {}
           },
-          "fields": [
-            {
-              "active": true,
-              "name": "abbreviation",
-              "req": false,
-              "short": "The abbreviated name of the timezone",
-              "type": "`$STRING`"
+          "fields": {
+            "abbreviation": {
+              "a": true,
+              "h": "Abbreviation",
+              "n": "abbreviation",
+              "r": false,
+              "sh": "The abbreviated name of the timezone",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "client_ip",
-              "req": false,
-              "short": "The IP address of the client",
-              "type": "`$STRING`"
+            "client_ip": {
+              "a": true,
+              "h": "Client Ip",
+              "n": "client_ip",
+              "r": false,
+              "sh": "The IP address of the client",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "datetime",
-              "req": false,
-              "short": "The current datetime in ISO 8601 format",
-              "type": "`$STRING`"
+            "datetime": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Datetime",
+              "n": "datetime",
+              "r": false,
+              "sh": "The current datetime in ISO 8601 format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "day_of_week",
-              "req": false,
-              "short": "The day of the week (0-6, where 0 is Sunday)",
-              "type": "`$INTEGER`"
+            "day_of_week": {
+              "a": true,
+              "h": "Day Of Week",
+              "n": "day_of_week",
+              "r": false,
+              "sh": "The day of the week (0-6, where 0 is Sunday)",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "day_of_year",
-              "req": false,
-              "short": "The day of the year (1-365/366)",
-              "type": "`$INTEGER`"
+            "day_of_year": {
+              "a": true,
+              "h": "Day Of Year",
+              "n": "day_of_year",
+              "r": false,
+              "sh": "The day of the year (1-365/366)",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "dst",
-              "req": false,
-              "short": "Whether daylight saving time is currently in effect",
-              "type": "`$BOOLEAN`"
+            "dst": {
+              "a": true,
+              "h": "Dst",
+              "n": "dst",
+              "r": false,
+              "sh": "Whether daylight saving time is currently in effect",
+              "t": "`$BOOLEAN`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "dst_from",
-              "req": false,
-              "short": "The datetime when DST starts",
-              "type": "`$STRING`"
+            "dst_from": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Dst From",
+              "n": "dst_from",
+              "r": false,
+              "sh": "The datetime when DST starts",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "dst_offset",
-              "req": false,
-              "short": "The DST offset in seconds",
-              "type": "`$INTEGER`"
+            "dst_offset": {
+              "a": true,
+              "h": "Dst Offset",
+              "n": "dst_offset",
+              "r": false,
+              "sh": "The DST offset in seconds",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "dst_until",
-              "req": false,
-              "short": "The datetime when DST ends",
-              "type": "`$STRING`"
+            "dst_until": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Dst Until",
+              "n": "dst_until",
+              "r": false,
+              "sh": "The datetime when DST ends",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "id",
-              "req": false,
-              "type": "`$STRING`"
+            "id": {
+              "a": true,
+              "h": "Id",
+              "n": "id",
+              "r": false,
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "raw_offset",
-              "req": false,
-              "short": "The raw offset from UTC in seconds",
-              "type": "`$INTEGER`"
+            "raw_offset": {
+              "a": true,
+              "h": "Raw Offset",
+              "n": "raw_offset",
+              "r": false,
+              "sh": "The raw offset from UTC in seconds",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "timezone",
-              "req": false,
-              "short": "The IANA timezone identifier",
-              "type": "`$STRING`"
+            "timezone": {
+              "a": true,
+              "h": "Timezone",
+              "n": "timezone",
+              "r": false,
+              "sh": "The IANA timezone identifier",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "unixtime",
-              "req": false,
-              "short": "The current Unix timestamp",
-              "type": "`$INTEGER`"
+            "unixtime": {
+              "a": true,
+              "h": "Unixtime",
+              "n": "unixtime",
+              "r": false,
+              "sh": "The current Unix timestamp",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "format": "date-time",
-              "name": "utc_datetime",
-              "req": false,
-              "short": "The current UTC datetime in ISO 8601 format",
-              "type": "`$STRING`"
+            "utc_datetime": {
+              "a": true,
+              "fo": "date-time",
+              "h": "Utc Datetime",
+              "n": "utc_datetime",
+              "r": false,
+              "sh": "The current UTC datetime in ISO 8601 format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "utc_offset",
-              "req": false,
-              "short": "The UTC offset in ±HH:MM format",
-              "type": "`$STRING`"
+            "utc_offset": {
+              "a": true,
+              "h": "Utc Offset",
+              "n": "utc_offset",
+              "r": false,
+              "sh": "The UTC offset in ±HH:MM format",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "week_number",
-              "req": false,
-              "short": "The ISO week number of the year",
-              "type": "`$INTEGER`"
+            "week_number": {
+              "a": true,
+              "h": "Week Number",
+              "n": "week_number",
+              "r": false,
+              "sh": "The ISO week number of the year",
+              "t": "`$INTEGER`"
             }
-          ],
+          },
           "id": {
             "field": "id",
             "name": "id"
@@ -356,24 +449,24 @@
               "name": "list",
               "points": [
                 {
-                  "active": true,
-                  "args": {},
-                  "contract": {
+                  "a": true,
+                  "co": {
                     "id": "GET /timezone",
-                    "json": "{\"operationId\":\"listTimezones\",\"parameters\":[],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"example\":[\"Africa/Abidjan\",\"Africa/Accra\",\"America/New_York\",\"Europe/London\",\"Asia/Tokyo\"],\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"text/plain\":{\"schema\":{\"type\":\"string\"}}},\"description\":\"Successful response\"}},\"securitySource\":\"unspecified\"}",
                     "source": "openapi3",
-                    "version": 1
+                    "version": 2
                   },
-                  "kind": "http",
-                  "method": "GET",
-                  "orig": "/timezone",
-                  "segments": [
+                  "g": {},
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/timezone",
+                  "q": {},
+                  "r": {},
+                  "s": [
                     {
                       "lit": "timezone"
                     }
                   ],
-                  "select": {},
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
@@ -385,39 +478,45 @@
               "name": "load",
               "points": [
                 {
-                  "active": true,
-                  "args": {
+                  "a": true,
+                  "co": {
+                    "id": "GET /timezone/{area}/{location}",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
                     "params": [
                       {
-                        "active": true,
-                        "example": "America",
-                        "kind": "param",
-                        "name": "area",
-                        "orig": "area",
-                        "reqd": true,
-                        "type": "`$STRING`"
+                        "a": true,
+                        "ex": "America",
+                        "k": "param",
+                        "n": "area",
+                        "or": "area",
+                        "r": true,
+                        "t": "`$STRING`"
                       },
                       {
-                        "active": true,
-                        "example": "New_York",
-                        "kind": "param",
-                        "name": "location",
-                        "orig": "location",
-                        "reqd": true,
-                        "type": "`$STRING`"
+                        "a": true,
+                        "ex": "New_York",
+                        "k": "param",
+                        "n": "location",
+                        "or": "location",
+                        "r": true,
+                        "t": "`$STRING`"
                       }
                     ]
                   },
-                  "contract": {
-                    "id": "GET /timezone/{area}/{location}",
-                    "json": "{\"operationId\":\"getTimeForTimezone\",\"parameters\":[{\"description\":\"The timezone area (e.g., Europe, America, Asia)\",\"example\":\"America\",\"in\":\"path\",\"name\":\"area\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"description\":\"The timezone location (e.g., New_York, Los_Angeles, London)\",\"example\":\"New_York\",\"in\":\"path\",\"name\":\"location\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"abbreviation\":{\"description\":\"The abbreviated name of the timezone\",\"example\":\"EST\",\"type\":\"string\"},\"client_ip\":{\"description\":\"The IP address of the client\",\"example\":\"203.0.113.0\",\"type\":\"string\"},\"datetime\":{\"description\":\"The current datetime in ISO 8601 format\",\"example\":\"2024-01-15T10:30:45.123456-05:00\",\"format\":\"date-time\",\"type\":\"string\"},\"day_of_week\":{\"description\":\"The day of the week (0-6, where 0 is Sunday)\",\"example\":1,\"type\":\"integer\"},\"day_of_year\":{\"description\":\"The day of the year (1-365/366)\",\"example\":15,\"type\":\"integer\"},\"dst\":{\"description\":\"Whether daylight saving time is currently in effect\",\"example\":false,\"type\":\"boolean\"},\"dst_from\":{\"description\":\"The datetime when DST starts\",\"example\":\"2024-03-10T07:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"dst_offset\":{\"description\":\"The DST offset in seconds\",\"example\":0,\"type\":\"integer\"},\"dst_until\":{\"description\":\"The datetime when DST ends\",\"example\":\"2024-11-03T06:00:00+00:00\",\"format\":\"date-time\",\"nullable\":true,\"type\":\"string\"},\"raw_offset\":{\"description\":\"The raw offset from UTC in seconds\",\"example\":-18000,\"type\":\"integer\"},\"timezone\":{\"description\":\"The IANA timezone identifier\",\"example\":\"America/New_York\",\"type\":\"string\"},\"unixtime\":{\"description\":\"The current Unix timestamp\",\"example\":1705327845,\"type\":\"integer\"},\"utc_datetime\":{\"description\":\"The current UTC datetime in ISO 8601 format\",\"example\":\"2024-01-15T15:30:45.123456+00:00\",\"format\":\"date-time\",\"type\":\"string\"},\"utc_offset\":{\"description\":\"The UTC offset in ±HH:MM format\",\"example\":\"-05:00\",\"type\":\"string\"},\"week_number\":{\"description\":\"The ISO week number of the year\",\"example\":3,\"type\":\"integer\"}},\"type\":\"object\"}},\"text/plain\":{\"schema\":{\"type\":\"string\"}}},\"description\":\"Successful response\"},\"404\":{\"description\":\"Timezone not found\"}},\"securitySource\":\"unspecified\"}",
-                    "source": "openapi3",
-                    "version": 1
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/timezone/{area}/{location}",
+                  "q": {
+                    "exist": [
+                      "area",
+                      "location"
+                    ]
                   },
-                  "kind": "http",
-                  "method": "GET",
-                  "orig": "/timezone/{area}/{location}",
-                  "segments": [
+                  "r": {},
+                  "s": [
                     {
                       "lit": "timezone"
                     },
@@ -428,47 +527,45 @@
                       "var": "location"
                     }
                   ],
-                  "select": {
-                    "exist": [
-                      "area",
-                      "location"
-                    ]
-                  },
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
                 },
                 {
-                  "active": true,
-                  "args": {
+                  "a": true,
+                  "co": {
+                    "id": "GET /timezone/{area}",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
                     "params": [
                       {
-                        "active": true,
-                        "example": "Europe",
-                        "kind": "param",
-                        "name": "id",
-                        "orig": "area",
-                        "reqd": true,
-                        "type": "`$STRING`"
+                        "a": true,
+                        "ex": "Europe",
+                        "k": "param",
+                        "n": "id",
+                        "or": "area",
+                        "r": true,
+                        "t": "`$STRING`"
                       }
                     ]
                   },
-                  "contract": {
-                    "id": "GET /timezone/{area}",
-                    "json": "{\"operationId\":\"listTimezonesForArea\",\"parameters\":[{\"description\":\"The timezone area (e.g., Europe, America, Asia, Africa, Pacific, etc.)\",\"example\":\"Europe\",\"in\":\"path\",\"name\":\"area\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"example\":[\"Europe/Amsterdam\",\"Europe/Berlin\",\"Europe/London\",\"Europe/Paris\"],\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"text/plain\":{\"schema\":{\"type\":\"string\"}}},\"description\":\"Successful response\"},\"404\":{\"description\":\"Area not found\"}},\"securitySource\":\"unspecified\"}",
-                    "source": "openapi3",
-                    "version": 1
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/timezone/{area}",
+                  "q": {
+                    "exist": [
+                      "id"
+                    ]
                   },
-                  "kind": "http",
-                  "method": "GET",
-                  "orig": "/timezone/{area}",
-                  "rename": {
+                  "r": {
                     "param": {
                       "area": "id"
                     }
                   },
-                  "segments": [
+                  "s": [
                     {
                       "lit": "timezone"
                     },
@@ -476,12 +573,7 @@
                       "var": "id"
                     }
                   ],
-                  "select": {
-                    "exist": [
-                      "id"
-                    ]
-                  },
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
@@ -490,11 +582,7 @@
             }
           },
           "relations": {
-            "ancestors": [
-              [
-                "timezone"
-              ]
-            ]
+            "ancestors": []
           }
         }
       },
@@ -914,17 +1002,17 @@
           "param": {},
           "step": [
             {
-              "active": true,
-              "data": {},
-              "input": {
+              "a": true,
+              "d": {},
+              "i": {
                 "ref": "ipn_ref01",
                 "srcdatavar": "ipn_ref01_data",
                 "suffix": "_dt0"
               },
-              "match": {},
-              "op": "load",
-              "spec": [],
-              "valid": [
+              "m": {},
+              "o": "load",
+              "s": [],
+              "v": [
                 {
                   "apply": "TextFieldMark",
                   "def": {
@@ -944,13 +1032,13 @@
           "param": {},
           "step": [
             {
-              "active": true,
-              "data": {},
-              "input": {},
-              "match": {},
-              "op": "list",
-              "spec": [],
-              "valid": [
+              "a": true,
+              "d": {},
+              "i": {},
+              "m": {},
+              "o": "list",
+              "s": [],
+              "v": [
                 {
                   "apply": "ItemExists",
                   "def": {
@@ -960,19 +1048,19 @@
               ]
             },
             {
-              "active": true,
-              "data": {},
-              "input": {
+              "a": true,
+              "d": {},
+              "i": {
                 "ref": "timezone_ref01",
                 "srcdatavar": "timezone_ref01_data",
                 "suffix": "_dt0"
               },
-              "match": {
+              "m": {
                 "id": "timezone01"
               },
-              "op": "load",
-              "spec": [],
-              "valid": [
+              "o": "load",
+              "s": [],
+              "v": [
                 {
                   "apply": "TextFieldMark",
                   "def": {

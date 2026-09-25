@@ -100,82 +100,97 @@ module WorldTimeConfig
           "fields" => [
             {
               "name" => "abbreviation",
-              "short" => "The abbreviated name of the timezone",
+              "title" => "Abbreviation",
               "type" => "`$STRING`",
+              "short" => "The abbreviated name of the timezone",
             },
             {
               "name" => "client_ip",
-              "short" => "The IP address of the client",
+              "title" => "Client Ip",
               "type" => "`$STRING`",
+              "short" => "The IP address of the client",
             },
             {
-              "format" => "date-time",
               "name" => "datetime",
-              "short" => "The current datetime in ISO 8601 format",
+              "title" => "Datetime",
               "type" => "`$STRING`",
+              "short" => "The current datetime in ISO 8601 format",
+              "format" => "date-time",
             },
             {
               "name" => "day_of_week",
-              "short" => "The day of the week (0-6, where 0 is Sunday)",
+              "title" => "Day Of Week",
               "type" => "`$INTEGER`",
+              "short" => "The day of the week (0-6, where 0 is Sunday)",
             },
             {
               "name" => "day_of_year",
-              "short" => "The day of the year (1-365/366)",
+              "title" => "Day Of Year",
               "type" => "`$INTEGER`",
+              "short" => "The day of the year (1-365/366)",
             },
             {
               "name" => "dst",
-              "short" => "Whether daylight saving time is currently in effect",
+              "title" => "Dst",
               "type" => "`$BOOLEAN`",
+              "short" => "Whether daylight saving time is currently in effect",
             },
             {
-              "format" => "date-time",
               "name" => "dst_from",
-              "short" => "The datetime when DST starts",
+              "title" => "Dst From",
               "type" => "`$STRING`",
+              "short" => "The datetime when DST starts",
+              "format" => "date-time",
             },
             {
               "name" => "dst_offset",
-              "short" => "The DST offset in seconds",
+              "title" => "Dst Offset",
               "type" => "`$INTEGER`",
+              "short" => "The DST offset in seconds",
             },
             {
-              "format" => "date-time",
               "name" => "dst_until",
-              "short" => "The datetime when DST ends",
+              "title" => "Dst Until",
               "type" => "`$STRING`",
+              "short" => "The datetime when DST ends",
+              "format" => "date-time",
             },
             {
               "name" => "raw_offset",
-              "short" => "The raw offset from UTC in seconds",
+              "title" => "Raw Offset",
               "type" => "`$INTEGER`",
+              "short" => "The raw offset from UTC in seconds",
             },
             {
               "name" => "timezone",
-              "short" => "The IANA timezone identifier",
+              "title" => "Timezone",
               "type" => "`$STRING`",
+              "short" => "The IANA timezone identifier",
             },
             {
               "name" => "unixtime",
-              "short" => "The current Unix timestamp",
+              "title" => "Unixtime",
               "type" => "`$INTEGER`",
+              "short" => "The current Unix timestamp",
             },
             {
-              "format" => "date-time",
               "name" => "utc_datetime",
-              "short" => "The current UTC datetime in ISO 8601 format",
+              "title" => "Utc Datetime",
               "type" => "`$STRING`",
+              "short" => "The current UTC datetime in ISO 8601 format",
+              "format" => "date-time",
             },
             {
               "name" => "utc_offset",
-              "short" => "The UTC offset in ±HH:MM format",
+              "title" => "Utc Offset",
               "type" => "`$STRING`",
+              "short" => "The UTC offset in ±HH:MM format",
             },
             {
               "name" => "week_number",
-              "short" => "The ISO week number of the year",
+              "title" => "Week Number",
               "type" => "`$INTEGER`",
+              "short" => "The ISO week number of the year",
             },
           ],
           "name" => "ipn",
@@ -185,18 +200,6 @@ module WorldTimeConfig
               "name" => "load",
               "points" => [
                 {
-                  "args" => {
-                    "params" => [
-                      {
-                        "example" => "8.8.8.8",
-                        "kind" => "param",
-                        "name" => "ipv4",
-                        "orig" => "ipv4",
-                        "reqd" => true,
-                        "type" => "`$STRING`",
-                      },
-                    ],
-                  },
                   "kind" => "http",
                   "method" => "GET",
                   "orig" => "/ip/{ipv4}",
@@ -208,22 +211,34 @@ module WorldTimeConfig
                       "var" => "ipv4",
                     },
                   ],
+                  "parts" => [
+                    "ip",
+                    "{ipv4}",
+                  ],
+                  "rename" => {},
+                  "transform" => {
+                    "req" => "`reqdata`",
+                    "res" => "`body`",
+                  },
+                  "args" => {
+                    "params" => [
+                      {
+                        "name" => "ipv4",
+                        "orig" => "ipv4",
+                        "type" => "`$STRING`",
+                        "kind" => "param",
+                        "reqd" => true,
+                        "example" => "8.8.8.8",
+                      },
+                    ],
+                  },
                   "select" => {
                     "exist" => [
                       "ipv4",
                     ],
                   },
-                  "transform" => {
-                    "req" => "`reqdata`",
-                    "res" => "`body`",
-                  },
-                  "parts" => [
-                    "ip",
-                    "{ipv4}",
-                  ],
                 },
                 {
-                  "args" => {},
                   "kind" => "http",
                   "method" => "GET",
                   "orig" => "/ip",
@@ -232,110 +247,124 @@ module WorldTimeConfig
                       "lit" => "ip",
                     },
                   ],
-                  "select" => {},
+                  "parts" => [
+                    "ip",
+                  ],
+                  "rename" => {},
                   "transform" => {
                     "req" => "`reqdata`",
                     "res" => "`body`",
                   },
-                  "parts" => [
-                    "ip",
-                  ],
+                  "args" => {},
+                  "select" => {},
                 },
               ],
             },
           },
           "relations" => {
-            "ancestors" => [
-              [
-                "ip",
-              ],
-            ],
+            "ancestors" => [],
           },
         },
         "timezone" => {
           "fields" => [
             {
               "name" => "abbreviation",
-              "short" => "The abbreviated name of the timezone",
+              "title" => "Abbreviation",
               "type" => "`$STRING`",
+              "short" => "The abbreviated name of the timezone",
             },
             {
               "name" => "client_ip",
-              "short" => "The IP address of the client",
+              "title" => "Client Ip",
               "type" => "`$STRING`",
+              "short" => "The IP address of the client",
             },
             {
-              "format" => "date-time",
               "name" => "datetime",
-              "short" => "The current datetime in ISO 8601 format",
+              "title" => "Datetime",
               "type" => "`$STRING`",
+              "short" => "The current datetime in ISO 8601 format",
+              "format" => "date-time",
             },
             {
               "name" => "day_of_week",
-              "short" => "The day of the week (0-6, where 0 is Sunday)",
+              "title" => "Day Of Week",
               "type" => "`$INTEGER`",
+              "short" => "The day of the week (0-6, where 0 is Sunday)",
             },
             {
               "name" => "day_of_year",
-              "short" => "The day of the year (1-365/366)",
+              "title" => "Day Of Year",
               "type" => "`$INTEGER`",
+              "short" => "The day of the year (1-365/366)",
             },
             {
               "name" => "dst",
-              "short" => "Whether daylight saving time is currently in effect",
+              "title" => "Dst",
               "type" => "`$BOOLEAN`",
+              "short" => "Whether daylight saving time is currently in effect",
             },
             {
-              "format" => "date-time",
               "name" => "dst_from",
-              "short" => "The datetime when DST starts",
+              "title" => "Dst From",
               "type" => "`$STRING`",
+              "short" => "The datetime when DST starts",
+              "format" => "date-time",
             },
             {
               "name" => "dst_offset",
-              "short" => "The DST offset in seconds",
+              "title" => "Dst Offset",
               "type" => "`$INTEGER`",
+              "short" => "The DST offset in seconds",
             },
             {
-              "format" => "date-time",
               "name" => "dst_until",
-              "short" => "The datetime when DST ends",
+              "title" => "Dst Until",
               "type" => "`$STRING`",
+              "short" => "The datetime when DST ends",
+              "format" => "date-time",
             },
             {
               "name" => "id",
+              "title" => "Id",
               "type" => "`$STRING`",
             },
             {
               "name" => "raw_offset",
-              "short" => "The raw offset from UTC in seconds",
+              "title" => "Raw Offset",
               "type" => "`$INTEGER`",
+              "short" => "The raw offset from UTC in seconds",
             },
             {
               "name" => "timezone",
-              "short" => "The IANA timezone identifier",
+              "title" => "Timezone",
               "type" => "`$STRING`",
+              "short" => "The IANA timezone identifier",
             },
             {
               "name" => "unixtime",
-              "short" => "The current Unix timestamp",
+              "title" => "Unixtime",
               "type" => "`$INTEGER`",
+              "short" => "The current Unix timestamp",
             },
             {
-              "format" => "date-time",
               "name" => "utc_datetime",
-              "short" => "The current UTC datetime in ISO 8601 format",
+              "title" => "Utc Datetime",
               "type" => "`$STRING`",
+              "short" => "The current UTC datetime in ISO 8601 format",
+              "format" => "date-time",
             },
             {
               "name" => "utc_offset",
-              "short" => "The UTC offset in ±HH:MM format",
+              "title" => "Utc Offset",
               "type" => "`$STRING`",
+              "short" => "The UTC offset in ±HH:MM format",
             },
             {
               "name" => "week_number",
-              "short" => "The ISO week number of the year",
+              "title" => "Week Number",
               "type" => "`$INTEGER`",
+              "short" => "The ISO week number of the year",
             },
           ],
           "id" => {
@@ -349,7 +378,6 @@ module WorldTimeConfig
               "name" => "list",
               "points" => [
                 {
-                  "args" => {},
                   "kind" => "http",
                   "method" => "GET",
                   "orig" => "/timezone",
@@ -358,14 +386,16 @@ module WorldTimeConfig
                       "lit" => "timezone",
                     },
                   ],
-                  "select" => {},
+                  "parts" => [
+                    "timezone",
+                  ],
+                  "rename" => {},
                   "transform" => {
                     "req" => "`reqdata`",
                     "res" => "`body`",
                   },
-                  "parts" => [
-                    "timezone",
-                  ],
+                  "args" => {},
+                  "select" => {},
                 },
               ],
             },
@@ -374,26 +404,6 @@ module WorldTimeConfig
               "name" => "load",
               "points" => [
                 {
-                  "args" => {
-                    "params" => [
-                      {
-                        "example" => "America",
-                        "kind" => "param",
-                        "name" => "area",
-                        "orig" => "area",
-                        "reqd" => true,
-                        "type" => "`$STRING`",
-                      },
-                      {
-                        "example" => "New_York",
-                        "kind" => "param",
-                        "name" => "location",
-                        "orig" => "location",
-                        "reqd" => true,
-                        "type" => "`$STRING`",
-                      },
-                    ],
-                  },
                   "kind" => "http",
                   "method" => "GET",
                   "orig" => "/timezone/{area}/{location}",
@@ -408,43 +418,47 @@ module WorldTimeConfig
                       "var" => "location",
                     },
                   ],
+                  "parts" => [
+                    "timezone",
+                    "{area}",
+                    "{location}",
+                  ],
+                  "rename" => {},
+                  "transform" => {
+                    "req" => "`reqdata`",
+                    "res" => "`body`",
+                  },
+                  "args" => {
+                    "params" => [
+                      {
+                        "name" => "area",
+                        "orig" => "area",
+                        "type" => "`$STRING`",
+                        "kind" => "param",
+                        "reqd" => true,
+                        "example" => "America",
+                      },
+                      {
+                        "name" => "location",
+                        "orig" => "location",
+                        "type" => "`$STRING`",
+                        "kind" => "param",
+                        "reqd" => true,
+                        "example" => "New_York",
+                      },
+                    ],
+                  },
                   "select" => {
                     "exist" => [
                       "area",
                       "location",
                     ],
                   },
-                  "transform" => {
-                    "req" => "`reqdata`",
-                    "res" => "`body`",
-                  },
-                  "parts" => [
-                    "timezone",
-                    "{area}",
-                    "{location}",
-                  ],
                 },
                 {
-                  "args" => {
-                    "params" => [
-                      {
-                        "example" => "Europe",
-                        "kind" => "param",
-                        "name" => "id",
-                        "orig" => "area",
-                        "reqd" => true,
-                        "type" => "`$STRING`",
-                      },
-                    ],
-                  },
                   "kind" => "http",
                   "method" => "GET",
                   "orig" => "/timezone/{area}",
-                  "rename" => {
-                    "param" => {
-                      "area" => "id",
-                    },
-                  },
                   "segments" => [
                     {
                       "lit" => "timezone",
@@ -453,29 +467,42 @@ module WorldTimeConfig
                       "var" => "id",
                     },
                   ],
-                  "select" => {
-                    "exist" => [
-                      "id",
-                    ],
+                  "parts" => [
+                    "timezone",
+                    "{id}",
+                  ],
+                  "rename" => {
+                    "param" => {
+                      "area" => "id",
+                    },
                   },
                   "transform" => {
                     "req" => "`reqdata`",
                     "res" => "`body`",
                   },
-                  "parts" => [
-                    "timezone",
-                    "{id}",
-                  ],
+                  "args" => {
+                    "params" => [
+                      {
+                        "name" => "id",
+                        "orig" => "area",
+                        "type" => "`$STRING`",
+                        "kind" => "param",
+                        "reqd" => true,
+                        "example" => "Europe",
+                      },
+                    ],
+                  },
+                  "select" => {
+                    "exist" => [
+                      "id",
+                    ],
+                  },
                 },
               ],
             },
           },
           "relations" => {
-            "ancestors" => [
-              [
-                "timezone",
-              ],
-            ],
+            "ancestors" => [],
           },
         },
       },

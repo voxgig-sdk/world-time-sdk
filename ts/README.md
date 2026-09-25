@@ -35,14 +35,11 @@ const client = new WorldTimeSDK()
 
 ### 3. Load an ipn
 
-Ipn is nested under ipv4, so provide the `ipv4`.
 `load()` returns the entity directly and throws on failure:
 
 ```ts
 try {
-  const ipn = await client.Ipn().load({
-    ipv4: 'example_ipv4',
-  })
+  const ipn = await client.Ipn().load({ ipv4: 'example_ipv4' })
   console.log(ipn)
 } catch (err) {
   console.error('load failed:', err)

@@ -1,7 +1,7 @@
 // Typed models for the WorldTime SDK.
 //
-// GENERATED from the API model: main.kit.entity.<e>.fields[] and per-op
-// params (op.<name>.points[].args.params[]). Field/param types come from the
+// GENERATED from the API model: main.kit.entity.<e>.fields{} and per-op
+// params (op.<name>.points[].g.params[]). Field/param types come from the
 // canonical type sentinels via @voxgig/sdkgen canonToType (source of truth:
 // @voxgig/apidef VALID_CANON). Do not edit by hand.
 package entity
@@ -14,21 +14,6 @@ import (
 
 // Ipn is the typed data model for the ipn entity.
 type Ipn struct {
-	Abbreviation *string `json:"abbreviation,omitempty"`
-	ClientIp *string `json:"client_ip,omitempty"`
-	Datetime *string `json:"datetime,omitempty"`
-	DayOfWeek *int `json:"day_of_week,omitempty"`
-	DayOfYear *int `json:"day_of_year,omitempty"`
-	Dst *bool `json:"dst,omitempty"`
-	DstFrom *string `json:"dst_from,omitempty"`
-	DstOffset *int `json:"dst_offset,omitempty"`
-	DstUntil *string `json:"dst_until,omitempty"`
-	RawOffset *int `json:"raw_offset,omitempty"`
-	Timezone *string `json:"timezone,omitempty"`
-	Unixtime *int `json:"unixtime,omitempty"`
-	UtcDatetime *string `json:"utc_datetime,omitempty"`
-	UtcOffset *string `json:"utc_offset,omitempty"`
-	WeekNumber *int `json:"week_number,omitempty"`
 }
 
 // IpnLoadMatch is the typed request payload for Ipn.LoadTyped.
@@ -38,22 +23,6 @@ type IpnLoadMatch struct {
 
 // Timezone is the typed data model for the timezone entity.
 type Timezone struct {
-	Abbreviation *string `json:"abbreviation,omitempty"`
-	ClientIp *string `json:"client_ip,omitempty"`
-	Datetime *string `json:"datetime,omitempty"`
-	DayOfWeek *int `json:"day_of_week,omitempty"`
-	DayOfYear *int `json:"day_of_year,omitempty"`
-	Dst *bool `json:"dst,omitempty"`
-	DstFrom *string `json:"dst_from,omitempty"`
-	DstOffset *int `json:"dst_offset,omitempty"`
-	DstUntil *string `json:"dst_until,omitempty"`
-	Id *string `json:"id,omitempty"`
-	RawOffset *int `json:"raw_offset,omitempty"`
-	Timezone *string `json:"timezone,omitempty"`
-	Unixtime *int `json:"unixtime,omitempty"`
-	UtcDatetime *string `json:"utc_datetime,omitempty"`
-	UtcOffset *string `json:"utc_offset,omitempty"`
-	WeekNumber *int `json:"week_number,omitempty"`
 }
 
 // TimezoneLoadMatch is the typed request payload for Timezone.LoadTyped.

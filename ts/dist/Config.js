@@ -11,19 +11,12 @@ const FEATURE_CLASS = {
     test: TestFeature_1.TestFeature,
     timeout: TimeoutFeature_1.TimeoutFeature,
 };
-// Per-feature plugin DEFINITIONS (voxgig/plugin `Definition` values), from
-// the model's active plugin groups. A feature that takes a `plugins` option
-// (secrets over sekreto) reads its own entry; a feature with no plugins has
-// none. Named imports above make each definition statically reachable, so
-// an SDK carries exactly the plugin modules its model selects — the same
-// leanness the old side-effect registry imports bought, without a registry.
 const FEATURE_PLUGINS = {};
 exports.FEATURE_PLUGINS = FEATURE_PLUGINS;
 class Config {
     makeFeature(fn) {
         const fc = FEATURE_CLASS[fn];
         const fi = new fc();
-        // TODO: errors etc
         return fi;
     }
     // False for a feature added at runtime via options.extend (station's
@@ -115,82 +108,97 @@ class Config {
             "fields": [
                 {
                     "name": "abbreviation",
-                    "short": "The abbreviated name of the timezone",
-                    "type": "`$STRING`"
+                    "title": "Abbreviation",
+                    "type": "`$STRING`",
+                    "short": "The abbreviated name of the timezone"
                 },
                 {
                     "name": "client_ip",
-                    "short": "The IP address of the client",
-                    "type": "`$STRING`"
+                    "title": "Client Ip",
+                    "type": "`$STRING`",
+                    "short": "The IP address of the client"
                 },
                 {
-                    "format": "date-time",
                     "name": "datetime",
+                    "title": "Datetime",
+                    "type": "`$STRING`",
                     "short": "The current datetime in ISO 8601 format",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "day_of_week",
-                    "short": "The day of the week (0-6, where 0 is Sunday)",
-                    "type": "`$INTEGER`"
+                    "title": "Day Of Week",
+                    "type": "`$INTEGER`",
+                    "short": "The day of the week (0-6, where 0 is Sunday)"
                 },
                 {
                     "name": "day_of_year",
-                    "short": "The day of the year (1-365/366)",
-                    "type": "`$INTEGER`"
+                    "title": "Day Of Year",
+                    "type": "`$INTEGER`",
+                    "short": "The day of the year (1-365/366)"
                 },
                 {
                     "name": "dst",
-                    "short": "Whether daylight saving time is currently in effect",
-                    "type": "`$BOOLEAN`"
+                    "title": "Dst",
+                    "type": "`$BOOLEAN`",
+                    "short": "Whether daylight saving time is currently in effect"
                 },
                 {
-                    "format": "date-time",
                     "name": "dst_from",
+                    "title": "Dst From",
+                    "type": "`$STRING`",
                     "short": "The datetime when DST starts",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "dst_offset",
-                    "short": "The DST offset in seconds",
-                    "type": "`$INTEGER`"
+                    "title": "Dst Offset",
+                    "type": "`$INTEGER`",
+                    "short": "The DST offset in seconds"
                 },
                 {
-                    "format": "date-time",
                     "name": "dst_until",
+                    "title": "Dst Until",
+                    "type": "`$STRING`",
                     "short": "The datetime when DST ends",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "raw_offset",
-                    "short": "The raw offset from UTC in seconds",
-                    "type": "`$INTEGER`"
+                    "title": "Raw Offset",
+                    "type": "`$INTEGER`",
+                    "short": "The raw offset from UTC in seconds"
                 },
                 {
                     "name": "timezone",
-                    "short": "The IANA timezone identifier",
-                    "type": "`$STRING`"
+                    "title": "Timezone",
+                    "type": "`$STRING`",
+                    "short": "The IANA timezone identifier"
                 },
                 {
                     "name": "unixtime",
-                    "short": "The current Unix timestamp",
-                    "type": "`$INTEGER`"
+                    "title": "Unixtime",
+                    "type": "`$INTEGER`",
+                    "short": "The current Unix timestamp"
                 },
                 {
-                    "format": "date-time",
                     "name": "utc_datetime",
+                    "title": "Utc Datetime",
+                    "type": "`$STRING`",
                     "short": "The current UTC datetime in ISO 8601 format",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "utc_offset",
-                    "short": "The UTC offset in ±HH:MM format",
-                    "type": "`$STRING`"
+                    "title": "Utc Offset",
+                    "type": "`$STRING`",
+                    "short": "The UTC offset in ±HH:MM format"
                 },
                 {
                     "name": "week_number",
-                    "short": "The ISO week number of the year",
-                    "type": "`$INTEGER`"
+                    "title": "Week Number",
+                    "type": "`$INTEGER`",
+                    "short": "The ISO week number of the year"
                 }
             ],
             "name": "ipn",
@@ -200,18 +208,6 @@ class Config {
                     "name": "load",
                     "points": [
                         {
-                            "args": {
-                                "params": [
-                                    {
-                                        "example": "8.8.8.8",
-                                        "kind": "param",
-                                        "name": "ipv4",
-                                        "orig": "ipv4",
-                                        "reqd": true,
-                                        "type": "`$STRING`"
-                                    }
-                                ]
-                            },
                             "kind": "http",
                             "method": "GET",
                             "orig": "/ip/{ipv4}",
@@ -223,22 +219,34 @@ class Config {
                                     "var": "ipv4"
                                 }
                             ],
-                            "select": {
-                                "exist": [
-                                    "ipv4"
-                                ]
-                            },
+                            "parts": [
+                                "ip",
+                                "{ipv4}"
+                            ],
+                            "rename": {},
                             "transform": {
                                 "req": "`reqdata`",
                                 "res": "`body`"
                             },
-                            "parts": [
-                                "ip",
-                                "{ipv4}"
-                            ]
+                            "args": {
+                                "params": [
+                                    {
+                                        "name": "ipv4",
+                                        "orig": "ipv4",
+                                        "type": "`$STRING`",
+                                        "kind": "param",
+                                        "reqd": true,
+                                        "example": "8.8.8.8"
+                                    }
+                                ]
+                            },
+                            "select": {
+                                "exist": [
+                                    "ipv4"
+                                ]
+                            }
                         },
                         {
-                            "args": {},
                             "kind": "http",
                             "method": "GET",
                             "orig": "/ip",
@@ -247,110 +255,124 @@ class Config {
                                     "lit": "ip"
                                 }
                             ],
-                            "select": {},
+                            "parts": [
+                                "ip"
+                            ],
+                            "rename": {},
                             "transform": {
                                 "req": "`reqdata`",
                                 "res": "`body`"
                             },
-                            "parts": [
-                                "ip"
-                            ]
+                            "args": {},
+                            "select": {}
                         }
                     ]
                 }
             },
             "relations": {
-                "ancestors": [
-                    [
-                        "ip"
-                    ]
-                ]
+                "ancestors": []
             }
         },
         "timezone": {
             "fields": [
                 {
                     "name": "abbreviation",
-                    "short": "The abbreviated name of the timezone",
-                    "type": "`$STRING`"
+                    "title": "Abbreviation",
+                    "type": "`$STRING`",
+                    "short": "The abbreviated name of the timezone"
                 },
                 {
                     "name": "client_ip",
-                    "short": "The IP address of the client",
-                    "type": "`$STRING`"
+                    "title": "Client Ip",
+                    "type": "`$STRING`",
+                    "short": "The IP address of the client"
                 },
                 {
-                    "format": "date-time",
                     "name": "datetime",
+                    "title": "Datetime",
+                    "type": "`$STRING`",
                     "short": "The current datetime in ISO 8601 format",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "day_of_week",
-                    "short": "The day of the week (0-6, where 0 is Sunday)",
-                    "type": "`$INTEGER`"
+                    "title": "Day Of Week",
+                    "type": "`$INTEGER`",
+                    "short": "The day of the week (0-6, where 0 is Sunday)"
                 },
                 {
                     "name": "day_of_year",
-                    "short": "The day of the year (1-365/366)",
-                    "type": "`$INTEGER`"
+                    "title": "Day Of Year",
+                    "type": "`$INTEGER`",
+                    "short": "The day of the year (1-365/366)"
                 },
                 {
                     "name": "dst",
-                    "short": "Whether daylight saving time is currently in effect",
-                    "type": "`$BOOLEAN`"
+                    "title": "Dst",
+                    "type": "`$BOOLEAN`",
+                    "short": "Whether daylight saving time is currently in effect"
                 },
                 {
-                    "format": "date-time",
                     "name": "dst_from",
+                    "title": "Dst From",
+                    "type": "`$STRING`",
                     "short": "The datetime when DST starts",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "dst_offset",
-                    "short": "The DST offset in seconds",
-                    "type": "`$INTEGER`"
+                    "title": "Dst Offset",
+                    "type": "`$INTEGER`",
+                    "short": "The DST offset in seconds"
                 },
                 {
-                    "format": "date-time",
                     "name": "dst_until",
+                    "title": "Dst Until",
+                    "type": "`$STRING`",
                     "short": "The datetime when DST ends",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "id",
+                    "title": "Id",
                     "type": "`$STRING`"
                 },
                 {
                     "name": "raw_offset",
-                    "short": "The raw offset from UTC in seconds",
-                    "type": "`$INTEGER`"
+                    "title": "Raw Offset",
+                    "type": "`$INTEGER`",
+                    "short": "The raw offset from UTC in seconds"
                 },
                 {
                     "name": "timezone",
-                    "short": "The IANA timezone identifier",
-                    "type": "`$STRING`"
+                    "title": "Timezone",
+                    "type": "`$STRING`",
+                    "short": "The IANA timezone identifier"
                 },
                 {
                     "name": "unixtime",
-                    "short": "The current Unix timestamp",
-                    "type": "`$INTEGER`"
+                    "title": "Unixtime",
+                    "type": "`$INTEGER`",
+                    "short": "The current Unix timestamp"
                 },
                 {
-                    "format": "date-time",
                     "name": "utc_datetime",
+                    "title": "Utc Datetime",
+                    "type": "`$STRING`",
                     "short": "The current UTC datetime in ISO 8601 format",
-                    "type": "`$STRING`"
+                    "format": "date-time"
                 },
                 {
                     "name": "utc_offset",
-                    "short": "The UTC offset in ±HH:MM format",
-                    "type": "`$STRING`"
+                    "title": "Utc Offset",
+                    "type": "`$STRING`",
+                    "short": "The UTC offset in ±HH:MM format"
                 },
                 {
                     "name": "week_number",
-                    "short": "The ISO week number of the year",
-                    "type": "`$INTEGER`"
+                    "title": "Week Number",
+                    "type": "`$INTEGER`",
+                    "short": "The ISO week number of the year"
                 }
             ],
             "id": {
@@ -364,7 +386,6 @@ class Config {
                     "name": "list",
                     "points": [
                         {
-                            "args": {},
                             "kind": "http",
                             "method": "GET",
                             "orig": "/timezone",
@@ -373,14 +394,16 @@ class Config {
                                     "lit": "timezone"
                                 }
                             ],
-                            "select": {},
+                            "parts": [
+                                "timezone"
+                            ],
+                            "rename": {},
                             "transform": {
                                 "req": "`reqdata`",
                                 "res": "`body`"
                             },
-                            "parts": [
-                                "timezone"
-                            ]
+                            "args": {},
+                            "select": {}
                         }
                     ]
                 },
@@ -389,26 +412,6 @@ class Config {
                     "name": "load",
                     "points": [
                         {
-                            "args": {
-                                "params": [
-                                    {
-                                        "example": "America",
-                                        "kind": "param",
-                                        "name": "area",
-                                        "orig": "area",
-                                        "reqd": true,
-                                        "type": "`$STRING`"
-                                    },
-                                    {
-                                        "example": "New_York",
-                                        "kind": "param",
-                                        "name": "location",
-                                        "orig": "location",
-                                        "reqd": true,
-                                        "type": "`$STRING`"
-                                    }
-                                ]
-                            },
                             "kind": "http",
                             "method": "GET",
                             "orig": "/timezone/{area}/{location}",
@@ -423,43 +426,47 @@ class Config {
                                     "var": "location"
                                 }
                             ],
+                            "parts": [
+                                "timezone",
+                                "{area}",
+                                "{location}"
+                            ],
+                            "rename": {},
+                            "transform": {
+                                "req": "`reqdata`",
+                                "res": "`body`"
+                            },
+                            "args": {
+                                "params": [
+                                    {
+                                        "name": "area",
+                                        "orig": "area",
+                                        "type": "`$STRING`",
+                                        "kind": "param",
+                                        "reqd": true,
+                                        "example": "America"
+                                    },
+                                    {
+                                        "name": "location",
+                                        "orig": "location",
+                                        "type": "`$STRING`",
+                                        "kind": "param",
+                                        "reqd": true,
+                                        "example": "New_York"
+                                    }
+                                ]
+                            },
                             "select": {
                                 "exist": [
                                     "area",
                                     "location"
                                 ]
-                            },
-                            "transform": {
-                                "req": "`reqdata`",
-                                "res": "`body`"
-                            },
-                            "parts": [
-                                "timezone",
-                                "{area}",
-                                "{location}"
-                            ]
+                            }
                         },
                         {
-                            "args": {
-                                "params": [
-                                    {
-                                        "example": "Europe",
-                                        "kind": "param",
-                                        "name": "id",
-                                        "orig": "area",
-                                        "reqd": true,
-                                        "type": "`$STRING`"
-                                    }
-                                ]
-                            },
                             "kind": "http",
                             "method": "GET",
                             "orig": "/timezone/{area}",
-                            "rename": {
-                                "param": {
-                                    "area": "id"
-                                }
-                            },
                             "segments": [
                                 {
                                     "lit": "timezone"
@@ -468,29 +475,42 @@ class Config {
                                     "var": "id"
                                 }
                             ],
-                            "select": {
-                                "exist": [
-                                    "id"
-                                ]
+                            "parts": [
+                                "timezone",
+                                "{id}"
+                            ],
+                            "rename": {
+                                "param": {
+                                    "area": "id"
+                                }
                             },
                             "transform": {
                                 "req": "`reqdata`",
                                 "res": "`body`"
                             },
-                            "parts": [
-                                "timezone",
-                                "{id}"
-                            ]
+                            "args": {
+                                "params": [
+                                    {
+                                        "name": "id",
+                                        "orig": "area",
+                                        "type": "`$STRING`",
+                                        "kind": "param",
+                                        "reqd": true,
+                                        "example": "Europe"
+                                    }
+                                ]
+                            },
+                            "select": {
+                                "exist": [
+                                    "id"
+                                ]
+                            }
                         }
                     ]
                 }
             },
             "relations": {
-                "ancestors": [
-                    [
-                        "timezone"
-                    ]
-                ]
+                "ancestors": []
             }
         }
     };

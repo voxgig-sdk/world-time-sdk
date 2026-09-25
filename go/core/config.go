@@ -92,82 +92,97 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "abbreviation",
-						"short": "The abbreviated name of the timezone",
+						"title": "Abbreviation",
 						"type": "`$STRING`",
+						"short": "The abbreviated name of the timezone",
 					},
 					map[string]any{
 						"name": "client_ip",
-						"short": "The IP address of the client",
+						"title": "Client Ip",
 						"type": "`$STRING`",
+						"short": "The IP address of the client",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "datetime",
-						"short": "The current datetime in ISO 8601 format",
+						"title": "Datetime",
 						"type": "`$STRING`",
+						"short": "The current datetime in ISO 8601 format",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "day_of_week",
-						"short": "The day of the week (0-6, where 0 is Sunday)",
+						"title": "Day Of Week",
 						"type": "`$INTEGER`",
+						"short": "The day of the week (0-6, where 0 is Sunday)",
 					},
 					map[string]any{
 						"name": "day_of_year",
-						"short": "The day of the year (1-365/366)",
+						"title": "Day Of Year",
 						"type": "`$INTEGER`",
+						"short": "The day of the year (1-365/366)",
 					},
 					map[string]any{
 						"name": "dst",
-						"short": "Whether daylight saving time is currently in effect",
+						"title": "Dst",
 						"type": "`$BOOLEAN`",
+						"short": "Whether daylight saving time is currently in effect",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "dst_from",
-						"short": "The datetime when DST starts",
+						"title": "Dst From",
 						"type": "`$STRING`",
+						"short": "The datetime when DST starts",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "dst_offset",
-						"short": "The DST offset in seconds",
+						"title": "Dst Offset",
 						"type": "`$INTEGER`",
+						"short": "The DST offset in seconds",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "dst_until",
-						"short": "The datetime when DST ends",
+						"title": "Dst Until",
 						"type": "`$STRING`",
+						"short": "The datetime when DST ends",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "raw_offset",
-						"short": "The raw offset from UTC in seconds",
+						"title": "Raw Offset",
 						"type": "`$INTEGER`",
+						"short": "The raw offset from UTC in seconds",
 					},
 					map[string]any{
 						"name": "timezone",
-						"short": "The IANA timezone identifier",
+						"title": "Timezone",
 						"type": "`$STRING`",
+						"short": "The IANA timezone identifier",
 					},
 					map[string]any{
 						"name": "unixtime",
-						"short": "The current Unix timestamp",
+						"title": "Unixtime",
 						"type": "`$INTEGER`",
+						"short": "The current Unix timestamp",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "utc_datetime",
-						"short": "The current UTC datetime in ISO 8601 format",
+						"title": "Utc Datetime",
 						"type": "`$STRING`",
+						"short": "The current UTC datetime in ISO 8601 format",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "utc_offset",
-						"short": "The UTC offset in ±HH:MM format",
+						"title": "Utc Offset",
 						"type": "`$STRING`",
+						"short": "The UTC offset in ±HH:MM format",
 					},
 					map[string]any{
 						"name": "week_number",
-						"short": "The ISO week number of the year",
+						"title": "Week Number",
 						"type": "`$INTEGER`",
+						"short": "The ISO week number of the year",
 					},
 				},
 				"name": "ipn",
@@ -177,18 +192,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "8.8.8.8",
-											"kind": "param",
-											"name": "ipv4",
-											"orig": "ipv4",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/ip/{ipv4}",
@@ -200,22 +203,34 @@ func MakeConfig() map[string]any {
 										"var": "ipv4",
 									},
 								},
+								"parts": []any{
+									"ip",
+									"{ipv4}",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "ipv4",
+											"orig": "ipv4",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "8.8.8.8",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"ipv4",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"ip",
-									"{ipv4}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/ip",
@@ -224,110 +239,124 @@ func MakeConfig() map[string]any {
 										"lit": "ip",
 									},
 								},
-								"select": map[string]any{},
+								"parts": []any{
+									"ip",
+								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"ip",
-								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
 				},
 				"relations": map[string]any{
-					"ancestors": []any{
-						[]any{
-							"ip",
-						},
-					},
+					"ancestors": []any{},
 				},
 			},
 			"timezone": map[string]any{
 				"fields": []any{
 					map[string]any{
 						"name": "abbreviation",
-						"short": "The abbreviated name of the timezone",
+						"title": "Abbreviation",
 						"type": "`$STRING`",
+						"short": "The abbreviated name of the timezone",
 					},
 					map[string]any{
 						"name": "client_ip",
-						"short": "The IP address of the client",
+						"title": "Client Ip",
 						"type": "`$STRING`",
+						"short": "The IP address of the client",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "datetime",
-						"short": "The current datetime in ISO 8601 format",
+						"title": "Datetime",
 						"type": "`$STRING`",
+						"short": "The current datetime in ISO 8601 format",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "day_of_week",
-						"short": "The day of the week (0-6, where 0 is Sunday)",
+						"title": "Day Of Week",
 						"type": "`$INTEGER`",
+						"short": "The day of the week (0-6, where 0 is Sunday)",
 					},
 					map[string]any{
 						"name": "day_of_year",
-						"short": "The day of the year (1-365/366)",
+						"title": "Day Of Year",
 						"type": "`$INTEGER`",
+						"short": "The day of the year (1-365/366)",
 					},
 					map[string]any{
 						"name": "dst",
-						"short": "Whether daylight saving time is currently in effect",
+						"title": "Dst",
 						"type": "`$BOOLEAN`",
+						"short": "Whether daylight saving time is currently in effect",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "dst_from",
-						"short": "The datetime when DST starts",
+						"title": "Dst From",
 						"type": "`$STRING`",
+						"short": "The datetime when DST starts",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "dst_offset",
-						"short": "The DST offset in seconds",
+						"title": "Dst Offset",
 						"type": "`$INTEGER`",
+						"short": "The DST offset in seconds",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "dst_until",
-						"short": "The datetime when DST ends",
+						"title": "Dst Until",
 						"type": "`$STRING`",
+						"short": "The datetime when DST ends",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "raw_offset",
-						"short": "The raw offset from UTC in seconds",
+						"title": "Raw Offset",
 						"type": "`$INTEGER`",
+						"short": "The raw offset from UTC in seconds",
 					},
 					map[string]any{
 						"name": "timezone",
-						"short": "The IANA timezone identifier",
+						"title": "Timezone",
 						"type": "`$STRING`",
+						"short": "The IANA timezone identifier",
 					},
 					map[string]any{
 						"name": "unixtime",
-						"short": "The current Unix timestamp",
+						"title": "Unixtime",
 						"type": "`$INTEGER`",
+						"short": "The current Unix timestamp",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "utc_datetime",
-						"short": "The current UTC datetime in ISO 8601 format",
+						"title": "Utc Datetime",
 						"type": "`$STRING`",
+						"short": "The current UTC datetime in ISO 8601 format",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "utc_offset",
-						"short": "The UTC offset in ±HH:MM format",
+						"title": "Utc Offset",
 						"type": "`$STRING`",
+						"short": "The UTC offset in ±HH:MM format",
 					},
 					map[string]any{
 						"name": "week_number",
-						"short": "The ISO week number of the year",
+						"title": "Week Number",
 						"type": "`$INTEGER`",
+						"short": "The ISO week number of the year",
 					},
 				},
 				"id": map[string]any{
@@ -341,7 +370,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/timezone",
@@ -350,14 +378,16 @@ func MakeConfig() map[string]any {
 										"lit": "timezone",
 									},
 								},
-								"select": map[string]any{},
+								"parts": []any{
+									"timezone",
+								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"timezone",
-								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -366,26 +396,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "America",
-											"kind": "param",
-											"name": "area",
-											"orig": "area",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "New_York",
-											"kind": "param",
-											"name": "location",
-											"orig": "location",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/timezone/{area}/{location}",
@@ -400,43 +410,47 @@ func MakeConfig() map[string]any {
 										"var": "location",
 									},
 								},
+								"parts": []any{
+									"timezone",
+									"{area}",
+									"{location}",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "area",
+											"orig": "area",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "America",
+										},
+										map[string]any{
+											"name": "location",
+											"orig": "location",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "New_York",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"area",
 										"location",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"timezone",
-									"{area}",
-									"{location}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "Europe",
-											"kind": "param",
-											"name": "id",
-											"orig": "area",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/timezone/{area}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"area": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "timezone",
@@ -445,29 +459,42 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"timezone",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"area": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"timezone",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "area",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "Europe",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
 					},
 				},
 				"relations": map[string]any{
-					"ancestors": []any{
-						[]any{
-							"timezone",
-						},
-					},
+					"ancestors": []any{},
 				},
 			},
 		},

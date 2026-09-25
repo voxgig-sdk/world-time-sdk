@@ -1,0 +1,257 @@
+# Entity: timezone
+
+main: kit: entity: timezone: {
+
+  alias: field: {}
+
+  fields: {
+    abbreviation: {
+      h: "Abbreviation"
+      n: "abbreviation"
+      r: false
+      sh: "The abbreviated name of the timezone"
+      t: "`$STRING`"
+    }
+    client_ip: {
+      h: "Client Ip"
+      n: "client_ip"
+      r: false
+      sh: "The IP address of the client"
+      t: "`$STRING`"
+    }
+    datetime: {
+      fo: "date-time"
+      h: "Datetime"
+      n: "datetime"
+      r: false
+      sh: "The current datetime in ISO 8601 format"
+      t: "`$STRING`"
+    }
+    day_of_week: {
+      h: "Day Of Week"
+      n: "day_of_week"
+      r: false
+      sh: "The day of the week (0-6, where 0 is Sunday)"
+      t: "`$INTEGER`"
+    }
+    day_of_year: {
+      h: "Day Of Year"
+      n: "day_of_year"
+      r: false
+      sh: "The day of the year (1-365/366)"
+      t: "`$INTEGER`"
+    }
+    dst: {
+      h: "Dst"
+      n: "dst"
+      r: false
+      sh: "Whether daylight saving time is currently in effect"
+      t: "`$BOOLEAN`"
+    }
+    dst_from: {
+      fo: "date-time"
+      h: "Dst From"
+      n: "dst_from"
+      r: false
+      sh: "The datetime when DST starts"
+      t: "`$STRING`"
+    }
+    dst_offset: {
+      h: "Dst Offset"
+      n: "dst_offset"
+      r: false
+      sh: "The DST offset in seconds"
+      t: "`$INTEGER`"
+    }
+    dst_until: {
+      fo: "date-time"
+      h: "Dst Until"
+      n: "dst_until"
+      r: false
+      sh: "The datetime when DST ends"
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    raw_offset: {
+      h: "Raw Offset"
+      n: "raw_offset"
+      r: false
+      sh: "The raw offset from UTC in seconds"
+      t: "`$INTEGER`"
+    }
+    timezone: {
+      h: "Timezone"
+      n: "timezone"
+      r: false
+      sh: "The IANA timezone identifier"
+      t: "`$STRING`"
+    }
+    unixtime: {
+      h: "Unixtime"
+      n: "unixtime"
+      r: false
+      sh: "The current Unix timestamp"
+      t: "`$INTEGER`"
+    }
+    utc_datetime: {
+      fo: "date-time"
+      h: "Utc Datetime"
+      n: "utc_datetime"
+      r: false
+      sh: "The current UTC datetime in ISO 8601 format"
+      t: "`$STRING`"
+    }
+    utc_offset: {
+      h: "Utc Offset"
+      n: "utc_offset"
+      r: false
+      sh: "The UTC offset in ±HH:MM format"
+      t: "`$STRING`"
+    }
+    week_number: {
+      h: "Week Number"
+      n: "week_number"
+      r: false
+      sh: "The ISO week number of the year"
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "timezone"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /timezone"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/timezone"
+          s: [
+            {
+              lit: "timezone"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /timezone/{area}/{location}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "America"
+                k: "param"
+                n: "area"
+                or: "area"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "New_York"
+                k: "param"
+                n: "location"
+                or: "location"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/timezone/{area}/{location}"
+          q: {
+            exist: [
+              "area"
+              "location"
+            ]
+          }
+          s: [
+            {
+              lit: "timezone"
+            }
+            {
+              var: "area"
+            }
+            {
+              var: "location"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /timezone/{area}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "Europe"
+                k: "param"
+                n: "id"
+                or: "area"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/timezone/{area}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              area: "id"
+            }
+          }
+          s: [
+            {
+              lit: "timezone"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

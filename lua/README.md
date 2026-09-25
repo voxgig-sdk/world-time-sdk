@@ -35,8 +35,6 @@ local client = sdk.new()
 
 ### 3. Load an ipn
 
-Ipn is nested under ipv4, so provide the `ipv4`.
-
 ```lua
 local ipn, err = client:Ipn():load({ ipv4 = "example_ipv4" })
 if err then error(err) end

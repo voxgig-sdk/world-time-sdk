@@ -14,7 +14,7 @@ Metadata kindly supplied by [www.freepublicapis.com](https://www.freepublicapis.
 
 > TypeScript, Python, PHP, Golang, Ruby, Lua SDKs, a CLI with an interactive REPL, and an MCP server for AI agents — all generated from one OpenAPI spec by [@voxgig/sdkgen](https://github.com/voxgig/sdkgen).
 
-> **Features:** `ratelimit`, `retry`, `test`, `timeout` — opt-in,
+> **Features:** `undefined`, `undefined`, `undefined`, `undefined` — opt-in,
 > inactive until switched on, and configured per client. See the Features
 > section of any SDK README below for what each one does.
 
@@ -123,11 +123,8 @@ import { WorldTimeSDK } from '@voxgig-sdk/world-time-sdk'
 
 const client = new WorldTimeSDK()
 
-
-// Load a specific ipn (returns a Ipn)
-const ipn = await client.Ipn().load({
-  ipv4: 'example_ipv4',
-})
+// Load ipn data (returns a Ipn)
+const ipn = await client.Ipn().load()
 console.log(ipn)
 ```
 
@@ -211,11 +208,8 @@ import sdk "github.com/voxgig-sdk/world-time-sdk/go"
 
 client := sdk.New()
 
-
-// Load a specific ipn
-ipn, err := client.Ipn(nil).Load(
-    map[string]any{"ipv4": "example_ipv4"}, nil,
-)
+// Load ipn data
+ipn, err := client.Ipn(nil).Load(map[string]any{"ipv4": "example_ipv4"}, nil)
 if err != nil {
     panic(err)
 }
