@@ -37,6 +37,8 @@ require_once __DIR__ . '/TransformResponse.php';
 
 WorldTimeUtility::setRegistrar(function (WorldTimeUtility $u): void {
     $u->clean = [WorldTimeClean::class, 'call'];
+    $u->clean_add = [WorldTimeClean::class, 'add'];
+    $u->clean_explain = [WorldTimeDone::class, 'clean_explain'];
     $u->done = [WorldTimeDone::class, 'call'];
     $u->make_error = [WorldTimeMakeError::class, 'call'];
     $u->feature_add = [WorldTimeFeatureAdd::class, 'call'];

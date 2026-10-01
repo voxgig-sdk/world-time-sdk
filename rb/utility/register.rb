@@ -33,6 +33,8 @@ require_relative 'transform_response'
 
 WorldTimeUtility.registrar = ->(u) {
   u.clean = WorldTimeUtilities::Clean
+  u.clean_add = WorldTimeUtilities::CleanAdd
+  u.clean_explain = WorldTimeUtilities::CleanExplain
   u.done = WorldTimeUtilities::Done
   u.make_error = WorldTimeUtilities::MakeError
   u.feature_add = WorldTimeUtilities::FeatureAdd
