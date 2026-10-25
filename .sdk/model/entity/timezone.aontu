@@ -140,6 +140,16 @@ main: kit: entity: timezone: {
           }
           m: "GET"
           o: "/timezone"
+          rs: {
+            alternatives: [
+              {
+                kind: "raw"
+                media: "text/plain"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "timezone"
@@ -189,6 +199,16 @@ main: kit: entity: timezone: {
               "location"
             ]
           }
+          rs: {
+            alternatives: [
+              {
+                kind: "raw"
+                media: "text/plain"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "timezone"
@@ -234,6 +254,16 @@ main: kit: entity: timezone: {
             param: {
               area: "id"
             }
+          }
+          rs: {
+            alternatives: [
+              {
+                kind: "raw"
+                media: "text/plain"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {

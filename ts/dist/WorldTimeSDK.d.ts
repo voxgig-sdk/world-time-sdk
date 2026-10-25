@@ -8,6 +8,19 @@ import { WorldTimeEntityBase } from './WorldTimeEntityBase';
 import { Utility } from './utility/Utility';
 import { BaseFeature } from './feature/base/BaseFeature';
 declare const stdutil: Utility;
+type DirectResult = {
+    ok: false;
+    err: any;
+    status?: undefined;
+    headers?: undefined;
+    data?: undefined;
+} | {
+    ok: boolean;
+    status: number;
+    headers: any;
+    data: any;
+    err?: any;
+};
 declare class WorldTimeSDK {
     _mode: string;
     _options: any;
@@ -18,32 +31,8 @@ declare class WorldTimeSDK {
     options(): any;
     utility(): any;
     prepare(fetchargs?: any): Promise<any>;
-    direct(fetchargs?: any): Promise<Error | {
-        ok: boolean;
-        err: any;
-        status?: undefined;
-        headers?: undefined;
-        data?: undefined;
-    } | {
-        ok: boolean;
-        status: number;
-        headers: any;
-        data: any;
-        err?: undefined;
-    }>;
-    _rawRequest(fetchargs?: any): Promise<Error | {
-        ok: boolean;
-        err: any;
-        status?: undefined;
-        headers?: undefined;
-        data?: undefined;
-    } | {
-        ok: boolean;
-        status: number;
-        headers: any;
-        data: any;
-        err?: undefined;
-    }>;
+    direct(fetchargs?: any): Promise<DirectResult>;
+    _rawRequest(fetchargs?: any): Promise<DirectResult>;
     graphql(query: string, variables?: any, ctrl?: any): Promise<any>;
     Ipn(entopts?: Record<string, any>): IpnEntity;
     Timezone(entopts?: Record<string, any>): TimezoneEntity;
@@ -57,3 +46,4 @@ declare class WorldTimeSDK {
 }
 declare const SDK: typeof WorldTimeSDK;
 export { stdutil, config, BaseFeature, WorldTimeEntityBase, WorldTimeSDK, SDK, };
+export type { DirectResult };

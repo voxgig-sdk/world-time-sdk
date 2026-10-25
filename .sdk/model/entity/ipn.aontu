@@ -146,6 +146,10 @@ main: kit: entity: ipn: {
               "ipv4"
             ]
           }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "ip"
@@ -167,6 +171,10 @@ main: kit: entity: ipn: {
           }
           m: "GET"
           o: "/ip"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "ip"

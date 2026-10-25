@@ -3,5 +3,17 @@
     "SUMMARY.md"
   ],
   "config": ".sdk/doc/qa/vale.ini",
-  "routes": {}
+  "routes": {},
+  "quoted": {
+    "SUMMARY.md": [
+      "Production server",
+      "Simple JSON/plain-text API to obtain the current time in, and related data about, a timezone.",
+      "Successful response",
+      "The IP address of the client",
+      "The abbreviated name of the timezone",
+      "The current datetime in ISO 8601 format",
+      "The day of the week (0-6, where 0 is Sunday)",
+      "The day of the year (1-365/366)"
+    ]
+  }
 }

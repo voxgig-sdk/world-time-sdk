@@ -21,6 +21,7 @@ export WORLD_TIME_APIKEY=sk_live_xxx
 # 4. Each command line is ONE boru expression, run against the API:
 ./world-time-cli load 1 ipn            # {id:1} shorthand
 ./world-time-cli load '{id:1}' ipn       # explicit match map
+./world-time-cli list timezone
 
 # 5. Override the API base URL for a single call
 WORLD_TIME_BASE=https://api.example.com ./world-time-cli load 1 ipn
